@@ -36,10 +36,10 @@ O cabeçalho e o rodapé **não** ficam aqui: eles são iguais em todos os sites
 
 ## Publicar uma notícia
 
-1. Copie `noticias/mais-mulheres-terceira-edicao.md` com um novo nome em letras minúsculas e com hífens, por exemplo `noticias/feira-de-credito-zona-leste.md`. O nome vira o endereço: `/comunicacao/noticias/feira-de-credito-zona-leste/`.
+1. Copie uma notícia existente com um novo nome: próximo número + hífen + resumo do título, em minúsculas e com hífens, por exemplo `noticias/07-feira-de-credito-zona-leste.md`. O nome vira o endereço: `/comunicacao/noticias/07-feira-de-credito-zona-leste/`. Sem ponto no nome (o Astro remove o ponto: `07.noticia` → `07noticia`). Ordem ([lib/conteudo.ts](../sites/home/src/lib/conteudo.ts) `noticiasPublicadas`): data decrescente; empate → número maior primeiro (`localeCompare` com `numeric`). O teste do Figma ([figma-home.json](../tests/visual/figma-home.json)) usa `01-cred-sampa-fundo-de-aval`: não apague nem renomeie sem atualizar o teste.
 2. Edite o cabeçalho, que fica entre as linhas `---`:
    - `titulo`, `resumo` (o texto do card, com até 220 caracteres) e `data` (no formato `2026-11-20`);
-   - `categoria`: um dos ids de `categorias.yaml`, como `editais-e-chamadas`, `eventos`, `teia` ou `microcredito`;
+   - `categoria`: um dos ids (chaves) de `categorias.yaml`, como `microcredito` — não o `nome` exibido;
    - `subtitulo`: opcional;
    - `imagem` + `imagemAlt`: opcionais. Coloque a imagem em `sites/home/src/assets/noticias/` e escreva `imagem: ../../assets/noticias/arquivo.jpg`. A descrição (`imagemAlt`) é obrigatória quando há imagem;
    - `rascunho: true` mantém a notícia fora do site.

@@ -5,24 +5,3 @@
   titulo: 'Aceleração Vai Tec: edital aberto'
   texto: 'O programa oferece aporte financeiro de R$ 52 mil, mentorias e oficinas. Inscrições abertas até xx de janeiro.'
   botao: { texto: 'Inscreva-se agora!', link: 'https://oranilom.com.br/homolog/sampa-tech/vaitec/' } # TODO-LINK
-- id: game-dev
-  ordem: 2
-  programa: games
-  etiqueta: 'Sampa Games'
-  titulo: 'Curso de game dev: inscrições abertas'
-  texto: 'Confira os detalhes sobre o curso que tem formado centenas de desenvolvedores de jogos em São Paulo.'
-  botao: { texto: 'Acesse a página do programa', link: '' } # TODO-LINK
-- id: gestao-de-negocios
-  ordem: 3
-  programa: empreende
-  etiqueta: 'Sampa Empreende'
-  titulo: 'Curso de gestão de negócios: inscrições abertas'
-  texto: 'Confira os detalhes sobre o curso de empreendedorismo do Sampa Empreende.'
-  botao: { texto: 'Acesse a página do programa', link: '' } # TODO-LINK
-- id: economia-circular
-  ordem: 4
-  programa: verde
-  etiqueta: 'Sampa Verde'
-  titulo: "Hub de inovação:\nseminário de economia circular"
-  texto: 'Inscreva-se no seminário de economia circular que acontecerá neste mês.'
-  botao: { texto: 'Acesse a página do evento', link: '' } # TODO-LINK

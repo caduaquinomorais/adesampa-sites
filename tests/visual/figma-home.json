@@ -37,7 +37,7 @@
       ]
     },
     {
-      "nome": "noticia", "url": "comunicacao/noticias/mais-mulheres-terceira-edicao/", "referencia": "noticia-1440.png", "frame": "574:43625",
+      "nome": "noticia", "url": "comunicacao/noticias/01-cred-sampa-fundo-de-aval/", "referencia": "noticia-1440.png", "frame": "574:43625",
       "secoes": [
         { "nome": "hero", "seletor": "main > section:nth-of-type(1)", "y": 68, "altura": 360 },
         { "nome": "cabecalho-da-noticia", "seletor": ".artigo__cabecalho", "y": 492, "altura": 208 }

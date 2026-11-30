@@ -72,10 +72,12 @@ Arquivos em [sites/home/src/content/](../sites/home/src/content/).
 
 ### Notícias
 
-1. Na pasta [noticias/](../sites/home/src/content/noticias/), **copie** uma notícia e dê um nome novo ao arquivo: letras minúsculas, sem acento, com hífens (ex.: `feira-de-credito-zona-leste.md`). **O nome do arquivo vira o endereço da notícia.**
+1. Na pasta [noticias/](../sites/home/src/content/noticias/), **copie** uma notícia e dê um nome novo ao arquivo: o próximo número, um hífen e um resumo do título, em letras minúsculas, sem acento e com hífens (ex.: `07-feira-de-credito-zona-leste.md`). **O nome do arquivo vira o endereço da notícia** (`/comunicacao/noticias/07-feira-de-credito-zona-leste/`). Não use ponto no nome (`07.noticia.md` vira `07noticia`).
+   - **Ordem:** a data mais nova vem primeiro; com a mesma data, o **número maior** vem primeiro.
+   - **Links no texto:** sempre com `https://` na frente: `[link](https://adesampa.com.br/…)`. Sem ele, o link aponta para uma página que não existe (e o teste falha).
 2. No topo, entre as linhas `---`, preencha:
    - `titulo`, `resumo` (texto do card, até 220 caracteres) e `data` (formato `2026-11-20`);
-   - `categoria`: um dos ids de `categorias.yaml` (`editais-e-chamadas`, `eventos`, `teia` ou `microcredito`);
+   - `categoria`: o **código** (não o nome) de uma categoria de `categorias.yaml`, por exemplo `microcredito` (e não `Microcrédito`);
    - `subtitulo`: opcional;
    - `imagem` e `imagemAlt`: opcionais. A imagem vai em `sites/home/src/assets/noticias/`, e a descrição é obrigatória quando há imagem;
    - `rascunho: true`: deixa a notícia **fora** do site até você tirar essa linha.
@@ -83,7 +85,7 @@ Arquivos em [sites/home/src/content/](../sites/home/src/content/).
 
 A notícia aparece **sozinha** na página Comunicação (entre as 6 mais recentes), na lista completa, na categoria, na busca e em "Também pode interessar".
 
-> ⚠️ **Não apague** a notícia `mais-mulheres-terceira-edicao.md`: o teste do Figma usa essa notícia como modelo. Se ela precisar sair, avise quem cuida dos testes, para atualizar o [figma-home.json](../tests/visual/figma-home.json).
+> ⚠️ **Não apague nem renomeie** a notícia `01-cred-sampa-fundo-de-aval.md`: o teste do Figma usa essa notícia como modelo. Se ela precisar sair, avise quem cuida dos testes, para atualizar o [figma-home.json](../tests/visual/figma-home.json).
 
 ---
 
