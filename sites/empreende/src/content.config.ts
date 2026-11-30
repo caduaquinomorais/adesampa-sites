@@ -13,6 +13,11 @@ import { glob } from 'astro/loaders';
 /** Link: '' (pendente), https://…, mailto:, #ancora ou caminho do site (sem barra inicial). */
 const link = z.string().default('');
 const botao = z.object({ texto: z.string(), link });
+/** Ícones disponíveis nas listas com ícone (arquivos em src/assets/icones/). */
+const icone = z.enum([
+  'atendimento-personalizado', 'acompanhamento-periodico', 'visitas-no-local',
+  'profissionais-cfp', 'encontros-mensais', 'gestao-na-pratica', 'planilhas',
+]);
 /** Faixa azul com título e texto (Figma: "Apoio ao empreendedor", "Cursos", "Finanças"). */
 const faixa = z.object({ titulo: z.string(), texto: z.string() });
 
@@ -47,7 +52,7 @@ const inicio = defineCollection({
       texto: z.string(),
       botao,
       itens: z.array(z.object({
-        icone: z.enum(['atendimento-personalizado', 'acompanhamento-periodico', 'visitas-no-local']),
+        icone,
         titulo: z.string(),
         texto: z.string(),
       })).min(1),
@@ -75,6 +80,21 @@ const inicio = defineCollection({
       botao,
       imagem: image(),
       imagemAlt: z.string(),
+    }),
+    consultoria: z.object({
+      etiqueta: z.string(),
+      /** Quebra de linha no título: \n (o Figma quebra depois de "Consultoria em"). */
+      titulo: z.string(),
+      texto: z.string(),
+      botao,
+      itens: z.array(z.object({ icone, titulo: z.string() })).min(1),
+    }),
+    educacao: z.object({
+      etiqueta: z.string(),
+      titulo: z.string(),
+      texto: z.string(),
+      /** Cartões azuis à direita (hoje só o Meu Bolso em Dia). */
+      plataformas: z.array(z.object({ nome: z.string(), texto: z.string(), botao })).min(1),
     }),
   }),
 });

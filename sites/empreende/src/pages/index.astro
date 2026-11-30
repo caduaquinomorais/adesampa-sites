@@ -15,6 +15,10 @@ import { resolverLink } from '../lib/conteudo';
 import iconeAtendimento from '../assets/icones/atendimento-personalizado.svg?url';
 import iconeAcompanhamento from '../assets/icones/acompanhamento-periodico.svg?url';
 import iconeVisitas from '../assets/icones/visitas-no-local.svg?url';
+import iconeCfp from '../assets/icones/profissionais-cfp.svg?url';
+import iconeEncontros from '../assets/icones/encontros-mensais.svg?url';
+import iconeGestao from '../assets/icones/gestao-na-pratica.svg?url';
+import iconePlanilhas from '../assets/icones/planilhas.svg?url';
 import fundo from '../assets/fotos/hero-sampa-empreende.jpg';
 import logoEmpreende from '../assets/logos/sampa-empreende-horizontal.svg?url';
 import '../styles/site.css';
@@ -28,6 +32,10 @@ const ICONES = {
   'atendimento-personalizado': iconeAtendimento,
   'acompanhamento-periodico': iconeAcompanhamento,
   'visitas-no-local': iconeVisitas,
+  'profissionais-cfp': iconeCfp,
+  'encontros-mensais': iconeEncontros,
+  'gestao-na-pratica': iconeGestao,
+  'planilhas': iconePlanilhas,
 } as const;
 ---
 <BaseLayout
@@ -125,6 +133,52 @@ const ICONES = {
             <figure class="foto-lateral">
                 <Picture src={p.credito.imagem} alt={p.credito.imagemAlt} formats={['avif', 'webp']} fallbackFormat="jpg" widths={[542, 1084]} sizes="(max-width: 1023px) 100vw, 542px" />
             </figure>
+        </div>
+    </section>
+
+    {/* Consultoria em gestão financeira (Figma 412:24649) */}
+    <section class="secao consultoria" id="consultoria" aria-labelledby="titulo-consultoria">
+        <div class="container colunas__inner">
+            <div class="colunas__textos">
+                <div class="colunas__cabecalho">
+                    <span class="etiqueta etiqueta--clara">{p.consultoria.etiqueta}</span>
+                    <h2 id="titulo-consultoria" class="h-secao quebras">{p.consultoria.titulo}</h2>
+                    <p class="texto-1 consultoria__texto"><Trechos texto={p.consultoria.texto} /></p>
+                </div>
+                <Botao texto={p.consultoria.botao.texto} link={p.consultoria.botao.link} />
+            </div>
+            <ul class="lista-icones lista-icones--simples">
+                {p.consultoria.itens.map((item) => (
+                    <li class="lista-icones__item">
+                        <p class="lista-icones__titulo">
+                            <img src={ICONES[item.icone]} alt="" width="40" height="40">
+                            {item.titulo}
+                        </p>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </section>
+
+    {/* Educação financeira (Figma 412:24618) */}
+    <section class="secao secao--azulada educacao" id="educacao-financeira" aria-labelledby="titulo-educacao">
+        <div class="container colunas__inner">
+            <div class="colunas__cabecalho educacao__textos">
+                <span class="etiqueta etiqueta--clara">{p.educacao.etiqueta}</span>
+                <h2 id="titulo-educacao" class="h-secao">{p.educacao.titulo}</h2>
+                <p class="texto-1"><Trechos texto={p.educacao.texto} /></p>
+            </div>
+            <ul class="plataformas">
+                {p.educacao.plataformas.map((plat) => (
+                    <li class="plataforma">
+                        <h3 class="plataforma__nome">{plat.nome}</h3>
+                        <div class="plataforma__corpo">
+                            <p class="texto-2">{plat.texto}</p>
+                            <Botao texto={plat.botao.texto} link={plat.botao.link} largo />
+                        </div>
+                    </li>
+                ))}
+            </ul>
         </div>
     </section>
 </BaseLayout>

@@ -15,8 +15,8 @@ submenu:
   - { rotulo: 'Curso fábrica de negócios', link: '#curso-fabrica' }
   - { rotulo: 'Curso de gestão de negócios', link: '#curso-gestao' }
   - { rotulo: 'Linhas de crédito', link: '#credito' }
-  - { rotulo: 'Educação financeira', link: '' }
-  - { rotulo: 'Consultoria em gestão financeira', link: '' }
+  - { rotulo: 'Educação financeira', link: '#educacao-financeira' }
+  - { rotulo: 'Consultoria em gestão financeira', link: '#consultoria' }
 
 # Faixa azul abaixo do topo.
 apoio:
@@ -49,7 +49,8 @@ atendimento:
     texto: 'Os analistas de negócios do Sampa Empreende sempre estão de uniforme e crachá.'
 
 # Texto à esquerda + cartão branco com itens à direita. Trechos entre **asteriscos** ficam em negrito.
-# Ícones disponíveis: atendimento-personalizado, acompanhamento-periodico, visitas-no-local.
+# Ícones disponíveis: atendimento-personalizado, acompanhamento-periodico, visitas-no-local,
+# profissionais-cfp, encontros-mensais, gestao-na-pratica, planilhas.
 orientacao:
   etiqueta: 'Apoio integral'
   titulo: 'Orientação empresarial'
@@ -114,4 +115,26 @@ credito:
   botao: { texto: 'Conheça o programa', link: '' } # TODO-LINK: página do programa Linhas de crédito
   imagem: ../../assets/fotos/linhas-de-credito.jpg
   imagemAlt: 'Empreendedora sorridente aperta a mão de um gerente numa agência bancária.'
+
+# Texto à esquerda + cartão azul-claro com itens de ícone à direita. No título, \n = quebra de linha.
+consultoria:
+  etiqueta: 'Individual e personalizada'
+  titulo: "Consultoria em\ngestão financeira"
+  texto: 'Um programa que apoia micro e pequenos empreendedores na organização financeira e na construção de estratégias sustentáveis para o futuro de seus negócios.'
+  botao: { texto: 'Saiba mais e inscreva-se', link: '' } # TODO-LINK: inscrição na Consultoria em gestão financeira
+  itens:
+    - { icone: profissionais-cfp, titulo: 'Orientações com profissionais CFP®' }
+    - { icone: encontros-mensais, titulo: 'Encontros mensais nos Teias' }
+    - { icone: gestao-na-pratica, titulo: 'Gestão financeira na prática' }
+    - { icone: planilhas, titulo: 'Acesso às planilhas de gestão financeira' }
+
+# Texto à esquerda + cartões azuis das plataformas à direita.
+educacao:
+  etiqueta: 'Trilhas de qualificação'
+  titulo: 'Educação financeira'
+  texto: 'O Sampa Empreende oferece acesso a plataformas online com conteúdos exclusivos para o desenvolvimento do seu negócio.'
+  plataformas:
+    - nome: 'Meu Bolso em Dia'
+      texto: 'Uma ferramenta gamificada e gratuita que usa inteligência artificial para oferecer cursos personalizados, baseados no Índice de Saúde Financeira de cada usuário.'
+      botao: { texto: 'Acesse', link: '' } # TODO-LINK: endereço do Meu Bolso em Dia
 ---
