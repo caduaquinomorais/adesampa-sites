@@ -80,10 +80,10 @@ const ICONES = {
     </section>
 
     {/* Orientação empresarial (Figma 412:24432) */}
-    <section class="secao orientacao" id="orientacao" aria-labelledby="titulo-orientacao">
-        <div class="container orientacao__inner">
-            <div class="orientacao__textos">
-                <div class="orientacao__cabecalho">
+    <section class="secao secao--azulada orientacao" id="orientacao" aria-labelledby="titulo-orientacao">
+        <div class="container colunas__inner">
+            <div class="colunas__textos">
+                <div class="colunas__cabecalho">
                     <span class="etiqueta etiqueta--clara">{p.orientacao.etiqueta}</span>
                     <h2 id="titulo-orientacao" class="h-secao">{p.orientacao.titulo}</h2>
                     <p class="texto-1"><Trechos texto={p.orientacao.texto} /></p>
@@ -107,4 +107,24 @@ const ICONES = {
     {/* Cursos: faixa (Figma 412:33878) + um bloco por curso (412:24469, 412:24505) */}
     <Faixa titulo={p.cursosFaixa.titulo} texto={p.cursosFaixa.texto} id="cursos" variante="escura" />
     {p.cursos.map((curso, i) => <Curso {...curso} clara={i % 2 === 1} />)}
+
+    {/* Finanças: faixa (Figma 412:24541; os logos dos parceiros estão ocultos no Figma) */}
+    <Faixa titulo={p.financasFaixa.titulo} texto={p.financasFaixa.texto} id="financas" variante="escura" />
+
+    {/* Linhas de crédito (Figma 412:24610) */}
+    <section class="secao secao--azulada credito" id="credito" aria-labelledby="titulo-credito">
+        <div class="container colunas__inner">
+            <div class="colunas__textos">
+                <div class="colunas__cabecalho">
+                    <span class="etiqueta etiqueta--clara">{p.credito.etiqueta}</span>
+                    <h2 id="titulo-credito" class="h-secao">{p.credito.titulo}</h2>
+                    <p class="texto-1"><Trechos texto={p.credito.texto} /></p>
+                </div>
+                <Botao texto={p.credito.botao.texto} link={p.credito.botao.link} />
+            </div>
+            <figure class="foto-lateral">
+                <Picture src={p.credito.imagem} alt={p.credito.imagemAlt} formats={['avif', 'webp']} fallbackFormat="jpg" widths={[542, 1084]} sizes="(max-width: 1023px) 100vw, 542px" />
+            </figure>
+        </div>
+    </section>
 </BaseLayout>

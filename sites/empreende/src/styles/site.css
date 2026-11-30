@@ -127,7 +127,8 @@
 .faixa { padding-block: var(--secao-py); color: var(--branco); }
 .faixa--media { background: var(--emp-100); border-top: 1px solid var(--emp-001); }
 .faixa--escura { background: var(--emp-200); }
-.faixa--escura .h-secao { line-height: 1.2; } /* Figma: "Cursos" com 47 px de altura */
+#cursos .h-secao { line-height: 1.2; } /* Figma: "Cursos" com 47 px de altura ("Finanças" usa 1,1) */
+.faixa__texto strong { font-weight: 700; }
 .faixa__inner { display: flex; flex-direction: column; gap: 24px; }
 .faixa .h-secao { color: var(--branco); }
 .faixa__texto { max-width: 544px; }
@@ -149,13 +150,19 @@
 }
 .aviso strong { margin-right: 4px; color: var(--aa-emp-texto-claro); }
 
-/* Orientação empresarial (Figma 412:24432): fundo azul bem claro, texto à esquerda e cartão à direita. */
-.orientacao { padding-block: 78px; background: var(--emp-n300); border-block: 1px solid var(--emp-n200); }
-.orientacao__inner { display: flex; justify-content: space-between; align-items: center; gap: 40px; }
-.orientacao__textos { display: flex; flex-direction: column; gap: 32px; width: 508px; max-width: 100%; }
-.orientacao__cabecalho { display: flex; flex-direction: column; gap: 16px; }
-.orientacao__cabecalho .texto-1 { color: var(--texto-corpo); }
-.orientacao__cabecalho strong { font-weight: 700; }
+/* Duas colunas: textos de 508 px à esquerda e cartão ou foto à direita (Orientação, Linhas de crédito, Consultoria). */
+.secao--azulada { background: var(--emp-n300); border-block: 1px solid var(--emp-n200); }
+.orientacao { padding-block: 78px; } /* Figma 412:24432: cartão de 480 px centralizado numa faixa de 638 px */
+.colunas__inner { display: flex; justify-content: space-between; align-items: center; gap: 40px; }
+.colunas__textos { display: flex; flex-direction: column; gap: 32px; width: 508px; max-width: 100%; }
+.colunas__cabecalho { display: flex; flex-direction: column; gap: 16px; }
+.colunas__cabecalho .texto-1 { color: var(--texto-corpo); }
+.colunas__cabecalho strong { font-weight: 700; }
+
+/* Linhas de crédito (Figma 412:24610): foto de 542 × 397 px alinhada ao topo. */
+.credito .colunas__inner { align-items: flex-start; }
+.foto-lateral { flex: 0 0 auto; width: 542px; max-width: 100%; margin: 0; }
+.foto-lateral img { display: block; width: 100%; height: auto; aspect-ratio: 542 / 397; object-fit: cover; border: 1px solid var(--emp-n200); border-radius: var(--radius-lg); }
 
 /* Cartão branco com itens de ícone + título + texto, separados por linhas (Figma 412:24439). */
 .lista-icones {
@@ -194,8 +201,8 @@
     .hero__textos { width: 100% !important; }
     .atendimento__cards { grid-template-columns: minmax(0, 1fr); max-width: 480px; }
     .orientacao { padding-block: var(--secao-py); }
-    .orientacao__inner { flex-direction: column; align-items: stretch; }
-    .orientacao__textos, .lista-icones { width: 100%; }
+    .colunas__inner, .credito .colunas__inner { flex-direction: column; align-items: stretch; }
+    .colunas__textos, .lista-icones, .foto-lateral { width: 100%; }
     .curso { padding-block: var(--secao-py); }
     .curso__inner { flex-direction: column; }
     .curso__foto { flex-basis: auto; max-width: 640px; aspect-ratio: 508 / 376; }

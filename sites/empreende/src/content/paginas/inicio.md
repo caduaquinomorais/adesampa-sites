@@ -14,7 +14,7 @@ submenu:
   - { rotulo: 'Orientação empresarial', link: '#orientacao' }
   - { rotulo: 'Curso fábrica de negócios', link: '#curso-fabrica' }
   - { rotulo: 'Curso de gestão de negócios', link: '#curso-gestao' }
-  - { rotulo: 'Linhas de crédito', link: '' }
+  - { rotulo: 'Linhas de crédito', link: '#credito' }
   - { rotulo: 'Educação financeira', link: '' }
   - { rotulo: 'Consultoria em gestão financeira', link: '' }
 
@@ -100,4 +100,18 @@ cursos:
     imagem: ../../assets/fotos/curso-gestao-de-negocios.jpg
     imagemAlt: 'Empreendedora sorridente segura livros diante de uma estante.'
     imagemFoco: baixo
+
+# Faixa azul-escura antes dos programas de finanças. **Asteriscos duplos** = negrito.
+financasFaixa:
+  titulo: 'Finanças'
+  texto: 'Confira nossos parceiros nos programas **Linhas de crédito**, **Educação financeira** e **Consultoria em gestão financeira** do Sampa Empreende.'
+
+# Texto à esquerda + foto à direita.
+credito:
+  etiqueta: 'Apoio financeiro'
+  titulo: 'Linhas de crédito'
+  texto: 'Iniciativas que facilitam o acesso de empreendedores informais, MEIs, micro e pequenas empresas a linhas de crédito e financiamento com taxas de juros reduzidas e condições especiais, além de orientação para identificar as melhores opções financeiras, entender os requisitos e reunir a documentação necessária.'
+  botao: { texto: 'Conheça o programa', link: '' } # TODO-LINK: página do programa Linhas de crédito
+  imagem: ../../assets/fotos/linhas-de-credito.jpg
+  imagemAlt: 'Empreendedora sorridente aperta a mão de um gerente numa agência bancária.'
 ---

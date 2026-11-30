@@ -67,6 +67,15 @@ const inicio = defineCollection({
       imagemAlt: z.string(),
       imagemFoco: z.enum(['centro', 'baixo']).default('centro'),
     })).min(1),
+    financasFaixa: faixa,
+    credito: z.object({
+      etiqueta: z.string(),
+      titulo: z.string(),
+      texto: z.string(),
+      botao,
+      imagem: image(),
+      imagemAlt: z.string(),
+    }),
   }),
 });
 
