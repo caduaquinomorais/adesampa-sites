@@ -11,9 +11,45 @@ O que foi feito em cada commit, do mais recente para o mais antigo, com os arqui
 
 ---
 
-## Commit pendente — Página Parcerias governamentais (27/11/2026)
+## Commit pendente — Notícias com nomes descritivos e teste do Figma corrigido (27/11/2026)
 
-**Mensagem sugerida:** "Página Parcerias governamentais a partir do Figma (Smart Sampa e Espaço Motoboy)"
+**Mensagem sugerida:** "Renomeia as notícias e corrige o teste do Figma da página de notícia"
+
+O teste automático do GitHub falhou depois do commit ec611cc: o teste do Figma abria a notícia `mais-mulheres-terceira-edicao`, que foi apagada. O teste agora usa a notícia `01-cred-sampa-fundo-de-aval`. As notícias ganharam nomes descritivos (o nome do arquivo vira o endereço: `01.noticia.md` virava `/01noticia/`). O número na frente continua definindo a ordem (maior primeiro, quando a data é igual). Guias atualizados, inclusive a regra de que `categoria` usa o código, e não o nome.
+
+| Arquivo | Linhas | O quê |
+|---|---|---|
+| `sites/home/src/content/noticias/01-…` a `06-…` | renomeados | `0N.noticia.md` → `0N-resumo-do-titulo.md` |
+| `sites/home/src/content/noticias/05-curso-gratuito-gestao-de-negocios.md` | 28 | Link sem `https://` (o teste de links acusava página inexistente) |
+| `tests/visual/figma-home.json` | 40 | Teste aponta para a notícia 01 |
+| `base-de-conhecimento/05-cards-e-listas.md` | 75–76, 79, 87 | Como nomear, ordem, código da categoria, aviso do teste |
+| `docs/CONTEUDO_HOME.md` | 39, 42 | O mesmo, versão técnica |
+| `docs/DECISOES_HOME.md` | H-19, tabela de pendências | P-H9 marcada como resolvida |
+
+## ec611cc — Categorias novas e notícias reais (27/11/2026)
+
+Categorias trocadas (Teia, Microcrédito, Produtos financeiros, Cursos, Editais), as 4 notícias de teste substituídas por 6 notícias reais e ordem das notícias com a mesma data: número maior primeiro.
+
+| Arquivo | Linhas | O quê |
+|---|---|---|
+| `sites/home/src/content/categorias.yaml` | 1–10 | Categorias novas |
+| `sites/home/src/content/noticias/` | 6 novos, 4 apagados | Notícias reais |
+| `sites/home/src/lib/conteudo.ts` | 40 | Desempate pelo número, do maior para o menor |
+
+## 9b224a3 — Botão "Em breve" nos eixos (27/11/2026)
+
+| Arquivo | Linhas | O quê |
+|---|---|---|
+| `sites/home/src/content/eixos.yaml` | 13, 17, 21 | `botao: 'Em breve'` em Games, Verde e Criativa |
+
+## 8c2ab02 — Links do Vai Tec e do Espaço Motoboy, e-mail das parcerias (27/11/2026)
+
+| Arquivo | Linhas | O quê |
+|---|---|---|
+| `sites/home/src/content/destaques.yaml` | botão do Vai Tec | Link para a página Vai Tec (endereço completo) |
+| `sites/home/src/content/paginas/parcerias-governamentais.md` | 38, 52 | Link do Espaço Motoboy e e-mail `contato@adesampa.com.br` (resolve P-H9) |
+
+## ddefce9 — Página Parcerias governamentais (27/11/2026)
 
 A página provisória "Em construção" foi trocada pela página definitiva do Figma: banner, faixa azul, os projetos Smart Sampa e Espaço Motoboy (texto + carrossel de 3 fotos) e o card de contato (decisão H-19). Ficam pendentes o e-mail de contato e o link do botão do Espaço Motoboy (P-H9). Também foram corrigidos números de decisão repetidos no `DECISOES_HOME.md` (hover dos eixos virou H-17; filtro das notícias, H-18).
 

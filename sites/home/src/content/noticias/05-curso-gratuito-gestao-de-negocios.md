@@ -25,7 +25,7 @@ A iniciativa busca fortalecer a autonomia dos empreendedores, a geração de ren
 **Locais:** TEIAs Cachoeirinha, Interlagos, Lapa, Vergueiro e Vila Curuçá\
 **Início das turmas:** 9 e 10 de novembro de 2026\
 **Público:** microempreendedores com negócios em operação, formalizados ou não\
-**Inscrições:** [link](adesampa.com.br/gestaodenegocios)
+**Inscrições:** [link](https://adesampa.com.br/gestaodenegocios)
 
 ### SOBRE A ADE SAMPA
 

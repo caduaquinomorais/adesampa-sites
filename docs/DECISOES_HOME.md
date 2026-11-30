@@ -216,7 +216,7 @@ Figma: frame "Parcerias Governamentais" (966:21749), lido inteiro pela API (estr
 - **Projetos:** cada item de `projetos` vira uma seção. O lado da foto e o fundo alternam sozinhos (azul-claro com texto à esquerda; branco com texto à direita), como no Figma. Cada projeto tem uma âncora (`#smart-sampa`, `#espaco-motoboy`).
 - **Carrosséis:** 3 fotos por projeto, com pontinhos, passando sozinhos a cada 10 s, como o carrossel de Parcerias na Início (H-14).
 - **Corrigido do Figma:** "politicas" → "políticas" (card de contato) e "espço" → "espaço" (botão).
-- **Pendentes (P-H9):** o e-mail do card de contato (o Figma mostra "XXXXXXX@adesampa.com.br", exibido sem link) e o link do botão "Saiba mais sobre o espaço".
+- **P-H9 resolvida (commit 8c2ab02):** e-mail `contato@adesampa.com.br` e botão "Saiba mais sobre o espaço" → `https://adesampa.com.br/espacomotoboy/`.
 - **Descrições das fotos (alt):** escritas por nós a partir das imagens.
 - **Teste:** comparação com o Figma (`tests/visual/figma-home.json`, página "parcerias"); todas as alturas iguais ao Figma.
 
@@ -229,7 +229,7 @@ Figma: frame "Parcerias Governamentais" (966:21749), lido inteiro pela API (estr
 | P-H3 | Início ("13 anos") × Sobre ("Há 14 anos") | Os números divergem no Figma. |
 | P-H4 | Links pendentes | Programas, Transparência, redes sociais, links legais, sites dos 5 programas, produtos digitais, botões dos destaques, "Ver programação completa", manuais (PDF) e PDFs das revistas e cartilhas. |
 | P-H5 | Revistas 1ª a 3ª edição | Os textos alternativos das capas são genéricos. Faltam os temas de cada edição. |
-| P-H9 | Parcerias governamentais (H-19) | E-mail do card "Tire políticas públicas do papel" (campo `contato.email`) e link do botão "Saiba mais sobre o espaço" do Espaço Motoboy. |
+| ~~P-H9~~ | Parcerias governamentais (H-19) | ✅ Resolvida em 8c2ab02 (e-mail e link do Espaço Motoboy preenchidos). |
 | P-H8 | Mapa do Teia (H-16) | Citar o Google Maps na política de privacidade (o mapa carrega sem clique) e passar o mapa do My Maps para uma conta institucional (hoje mostra o nome e a foto de uma conta pessoal). |
 | P-H7 | Produtos digitais | Endereços das 3 plataformas (botões "Conheça a plataforma" e cards "Acesse a plataforma" da Início). |
 | P-H6 | Início, "Parcerias governamentais" | Texto da etiqueta (no Figma: "Lorem Ipsum Dollor") e textos alternativos das 2 fotos (escritos por nós). |
