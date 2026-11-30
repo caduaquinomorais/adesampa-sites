@@ -1,0 +1,40 @@
+---
+/* Sampa Empreende — Figma: frame "Sampa Empreende" (412:24382). Textos: src/content/paginas/inicio.md. */
+import { getEntry } from 'astro:content';
+import BaseLayout from '@adesampa/ui/BaseLayout.astro';
+import { caminho } from '@adesampa/ui/caminhos';
+import { ambienteAtual, pagina, resolverDestino } from '@adesampa/ui/institucional';
+import Hero from '../components/Hero.astro';
+import Selo from '../components/Selo.astro';
+import { resolverLink } from '../lib/conteudo';
+import fundo from '../assets/fotos/hero-sampa-empreende.jpg';
+import logoEmpreende from '../assets/logos/sampa-empreende-horizontal.svg?url';
+import '../styles/site.css';
+
+const entrada = await getEntry('inicio', 'inicio');
+if (!entrada) throw new Error('Falta src/content/paginas/inicio.md');
+const p = entrada.data;
+const home = resolverDestino(pagina('home'), ambienteAtual());
+---
+<BaseLayout
+    titulo={p.titulo}
+    descricao={p.descricao}
+    ativo="programas"
+    submenu={{
+        rotulo: 'Sampa Empreende',
+        logo: logoEmpreende,
+        logoLargura: 147,
+        logoAltura: 9,
+        logoLink: caminho(),
+        links: p.submenu.map((item) => ({ rotulo: item.rotulo, link: resolverLink(item.link) })),
+    }}
+>
+    <Hero fundo={fundo} trilha={[{ rotulo: 'Início', href: home }, { rotulo: 'Programas' }, { rotulo: p.hero.titulo }]} classe="hero--programa">
+        <span class="etiqueta etiqueta--solida">{p.hero.etiqueta}</span>
+        <h1 id="titulo-pagina" class="h-display">{p.hero.titulo}</h1>
+        <p class="texto-1 hero__texto">{p.hero.texto}</p>
+        <Selo slot="lado" />
+    </Hero>
+
+    {/* As próximas seções (Apoio ao empreendedor, Atendimento, Orientação, Cursos, Finanças…) entram aqui. */}
+</BaseLayout>

@@ -1,0 +1,139 @@
+/* ==========================================================================
+   Site Sampa Empreende (ADE SAMPA) — estilos das páginas. Cabeçalho/rodapé: packages/ui.
+   Medidas do Figma (frame "Sampa Empreende" 412:24382; 1440 px). Base copiada do site Sampa Tech.
+   Desvios de cor por acessibilidade (WCAG AA) estão marcados com "AA:".
+   ========================================================================== */
+
+:root {
+    --emp-200: #001B4D;    /* Empreende/200: hero, faixas escuras */
+    --emp-150: #05245C;    /* Empreende/150 */
+    --emp-100: #042F80;    /* Empreende/100: pílula do selo, títulos */
+    --emp-001: #1158D4;    /* Empreende/001: botões, etiquetas, ícones */
+    --emp-n100: #327CFE;   /* Empreende/-100 */
+    --emp-n200: #BEDDFF;   /* Empreende/-200: fundo do submenu, bordas claras */
+    --emp-n300: #F4F9FF;   /* Empreende/-300: fundos claros */
+    --texto-corpo: #262930;
+    --marinho: #001B4D;
+
+    --secao-py: 64px;
+    --container-largo: 1116px;
+
+    /* Submenu do programa (packages/ui). Texto medido no Figma (#0745B2); AA: #1158D4 daria 4,4:1 sobre #BEDDFF. */
+    --hf-submenu-fundo: var(--emp-n200);
+    --hf-submenu-texto: #0745B2;
+    --hf-submenu-texto-hover: var(--emp-100);
+}
+
+/* Submenu: logo "sampa empreende" com 147 × 9 px; 24 px até o 1º link. */
+.submenu__logo img { height: 9.254px; }
+.submenu__logo { padding-right: 12px; }
+/* Figma: links em duas linhas (4 + 3), com o logo alinhado à 1ª linha. */
+@media (min-width: 1024px) {
+    .submenu__logo { align-self: flex-start; height: var(--hf-submenu-h); }
+    .submenu__list { max-width: 800px; }
+}
+/* Âncoras: a folga abaixo do topo fixo (cabeçalho + submenu) fica em packages/ui (header-footer.css). */
+
+/* ---------- Tipografia ---------- */
+.h-display { font-size: var(--fs-display); font-weight: 600; line-height: 1; margin: 0; }
+.h-secao { font-size: var(--fs-h2); font-weight: 600; line-height: 1.1; color: var(--emp-100); margin: 0; }
+.h-card { font-size: var(--fs-h5); font-weight: 700; line-height: 1.2; color: var(--emp-100); margin: 0; }
+.texto-1 { font-size: var(--fs-body1); line-height: 1.25; margin: 0; }
+.texto-2 { font-size: var(--fs-body2); line-height: 1.25; margin: 0; }
+.quebras { white-space: pre-line; }
+.centro { text-align: center; }
+.paragrafos { display: flex; flex-direction: column; gap: 25px; }
+.paragrafos p { margin: 0; }
+
+/* ---------- Seções ---------- */
+.secao { padding-block: var(--secao-py); }
+.secao--clara { background: var(--emp-n300); }
+.cabecalho-centro { display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; }
+
+/* ---------- Etiqueta (tag) ---------- */
+.etiqueta {
+    display: inline-flex; align-items: center; align-self: flex-start;
+    min-height: 21px; padding: 0 16px; border-radius: var(--radius-tag);
+    font-size: var(--fs-tag); font-weight: 700; line-height: 1; text-transform: uppercase; white-space: nowrap;
+}
+.etiqueta--solida { background: var(--emp-001); color: var(--branco); }
+
+/* ---------- Botões ---------- */
+.botao {
+    display: inline-flex; align-items: center; justify-content: center; align-self: flex-start;
+    min-height: 44px; padding: 14px 24px; border-radius: var(--radius-btn);
+    font-size: var(--fs-botao); font-weight: 600; line-height: 1; text-align: center; text-decoration: none;
+    background: var(--emp-001); color: var(--branco); border: 0;
+    transition: background-color .15s ease, color .15s ease;
+}
+.botao[href]:hover { background: var(--emp-100); }
+.botao:not([href]) { cursor: default; }
+.botao--contorno { background: var(--branco); color: var(--emp-001); box-shadow: inset 0 0 0 1px var(--emp-001); }
+.botao--contorno[href]:hover { background: var(--emp-n200); color: var(--emp-100); }
+
+/* ---------- Breadcrumb ---------- */
+.breadcrumb ol { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; list-style: none; font-size: var(--fs-caption); line-height: 1.25; }
+.breadcrumb li { display: inline-flex; align-items: center; }
+.breadcrumb li + li::before { content: "/"; font-weight: 500; padding-inline: 8px; }
+.breadcrumb a { color: inherit; text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
+.breadcrumb [aria-current] { font-weight: 700; }
+
+/* ---------- Hero (azul-marinho com faixas diagonais) ---------- */
+.hero { position: relative; overflow: hidden; color: var(--branco); background: var(--emp-200); }
+.hero__fundo { position: absolute; inset: 0; z-index: 0; }
+.hero__fundo img { width: 100%; height: 100%; object-fit: cover; }
+.hero__inner { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 40px; }
+.hero__textos { display: flex; flex-direction: column; gap: 48px; }
+.hero__conteudo { display: flex; flex-direction: column; gap: 16px; }
+.hero__lado { flex: 0 0 auto; display: flex; }
+/* 72 px de respiro, selo alinhado embaixo (igual ao Sampa Tech). */
+.hero--programa .hero__inner { padding-block: 72px; align-items: flex-end; }
+.hero--programa .hero__textos { width: 543px; max-width: 100%; }
+/* Figma: o título "Sampa Empreende" (547 px) passa um pouco da coluna de texto e fica numa linha só. */
+@media (min-width: 1024px) {
+    .hero--programa .h-display { white-space: nowrap; }
+}
+
+/* Selo ADE SAMPA + Prefeitura (pílula) */
+.selo {
+    display: inline-flex; align-items: center; gap: 22.6px; margin: 0;
+    padding: 16px 40px; border-radius: 55px; background: var(--emp-100);
+}
+.selo img:first-child { width: 137px; height: auto; }
+.selo img:last-child { width: 166px; height: auto; }
+
+/* ==========================================================================
+   Página Sampa Empreende
+   ========================================================================== */
+.lista-check { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 4px 0; list-style: none; }
+.lista-check li { display: flex; align-items: center; gap: 11px; font-size: var(--fs-body2); line-height: 1.25; color: var(--texto-corpo); }
+.lista-check__icone { flex: 0 0 18px; width: 18px; height: 18px; color: var(--emp-001); }
+.erro-404 .container { display: flex; }
+
+/* ==========================================================================
+   Responsividade (o Figma só tem 1440 px)
+   ========================================================================== */
+@media (max-width: 1023px) {
+    :root { --secao-py: 56px; }
+    .hero__inner { flex-direction: column; align-items: stretch; }
+    .hero--programa .hero__inner { padding-block: 48px; min-height: 0; align-items: stretch; }
+    .hero__textos { width: 100% !important; }
+    .selo { align-self: flex-start; }
+    /* Alvos de toque de 44 px no celular/tablet (mesmas regras da Home) */
+    .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 8px; }
+    .breadcrumb li:first-child a { margin-left: -8px; }
+    .breadcrumb li + li::before { padding-inline: 0; }
+    .breadcrumb li > span { padding-inline: 8px; }
+}
+
+@media (max-width: 767px) {
+    .hero__textos { gap: 32px; }
+    .selo { gap: 16px; padding: 12px 24px; }
+    .selo img:first-child { width: 104px; }
+    .selo img:last-child { width: 126px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .botao { transition: none; }
+}

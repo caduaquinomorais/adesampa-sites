@@ -1,0 +1,16 @@
+---
+/*
+ * Ícones em linha (SVG na própria página, com a cor do texto: currentColor).
+ * Por enquanto só o "check" (copiado do site Sampa Tech). Os ícones das seções do Sampa Empreende
+ * (Orientação empresarial, Consultoria) entram quando essas seções forem montadas, exportados do Figma.
+ */
+interface Props {
+  nome: 'check';
+  tamanho?: number;
+  classe?: string;
+}
+const { nome, tamanho = 40, classe } = Astro.props;
+---
+<svg class={classe} viewBox="0 0 40 40" width={tamanho} height={tamanho} aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    {nome === 'check' && <><circle cx="20" cy="20" r="18" fill="currentColor" stroke="none" /><path d="M12 20.5l5.5 5.5L28 15" stroke="#fff" stroke-width="4" /></>}
+</svg>
