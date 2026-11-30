@@ -11,9 +11,25 @@ O que foi feito em cada commit, do mais recente para o mais antigo, com os arqui
 
 ---
 
-## Commit pendente — Notícias com nomes descritivos e teste do Figma corrigido (27/11/2026)
+## Commit pendente — Deploy volta a apagar pastas no servidor (30/11/2026)
 
-**Mensagem sugerida:** "Renomeia as notícias e corrige o teste do Figma da página de notícia"
+**Mensagem sugerida:** "Deploy: caminho completo no FTP para conseguir apagar pastas removidas"
+
+Os deploys de b323ba7 e 2ce66d2 falharam no envio para a KingHost (os testes passaram). A ferramenta de envio não conseguia apagar no servidor as pastas que saíram do site (categoria "Editais e chamadas" e notícias de teste), por usar um caminho errado (`/homolog/…` em vez de `/www/homolog/…`). Agora o deploy descobre o caminho completo da pasta e o usa no envio.
+
+| Arquivo | Linhas | O quê |
+|---|---|---|
+| `.github/workflows/testes.yml` | 244, 273–292, 308–310, 335, 354 | Descobre e confere o caminho completo; usa nas 3 tentativas de envio |
+| `docs/DEPLOY.md` | 44 | Problema conhecido: erro 550 ao apagar pastas |
+
+## 2ce66d2 — Destaques só com o Vai Tec; botão da Praça retirado (30/11/2026)
+
+| Arquivo | Linhas | O quê |
+|---|---|---|
+| `sites/home/src/content/destaques.yaml` | só remoções | Fica só o card do Vai Tec (edital aberto) |
+| `sites/home/src/pages/index.astro` | 2 linhas | Botão da Praça Green escondido até a página existir |
+
+## b323ba7 — Notícias com nomes descritivos e teste do Figma corrigido (30/11/2026)
 
 O teste automático do GitHub falhou depois do commit ec611cc: o teste do Figma abria a notícia `mais-mulheres-terceira-edicao`, que foi apagada. O teste agora usa a notícia `01-cred-sampa-fundo-de-aval`. As notícias ganharam nomes descritivos (o nome do arquivo vira o endereço: `01.noticia.md` virava `/01noticia/`). O número na frente continua definindo a ordem (maior primeiro, quando a data é igual). Guias atualizados, inclusive a regra de que `categoria` usa o código, e não o nome.
 

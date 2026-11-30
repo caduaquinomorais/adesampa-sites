@@ -241,6 +241,7 @@ jobs:
       # Só publica numa pasta que já tenha o arquivo-marcador .adesampa-site com o nome do site.
       # Assim, um engano no mapa SITES nunca sobrescreve outro site. (Criar: docs/DEPLOY.md.)
       - name: Conferir a pasta de destino (marcador .adesampa-site)
+        id: destino
         env:
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
@@ -269,6 +270,27 @@ jobs:
           fi
           echo "::notice::Pasta ./$PASTA/ confirmada para o site $SITE."
 
+          # Caminho ABSOLUTO da pasta (ex.: /www/homolog/), usado como server-dir no envio.
+          # Motivo: o FTP-Deploy-Action v4.3.5 apaga PASTAS removidas do build usando "/" + server-dir
+          # (ftp-deploy, syncProvider.ts removeFolder). Com "./homolog/" ele tentava "/homolog/…", que não
+          # existe na KingHost (o FTP abre em www/, que não é a raiz) → erro 550 e deploy travado.
+          # O caminho de www/ é lido da resposta "257" do PWD que o curl envia ao conectar.
+          curl -sS -v --ssl-reqd --cacert "$FTP_CA_BUNDLE" --netrc-file "$netrc" --max-time 60 \
+            --list-only -o /dev/null "ftp://$FTP_SERVER/" 2>"$RUNNER_TEMP/pwd.txt" || true
+          raiz=$(grep -m1 -oE '^< 257 "[^"]*"' "$RUNNER_TEMP/pwd.txt" | sed -E 's/^< 257 "(.*)"$/\1/')
+          rm -f "$RUNNER_TEMP/pwd.txt" # o log do -v tem o login; nunca é exibido
+          case "$raiz" in /*) ;; *) echo "::error::Não consegui ler a pasta inicial do FTP (PWD): '$raiz'"; exit 1 ;; esac
+          case "$raiz" in *..*) echo "::error::Pasta inicial do FTP inválida: '$raiz'"; exit 1 ;; esac
+          destino="${raiz%/}/$PASTA/"
+          # Confere o caminho EXATO que a ferramenta vai usar para apagar pastas ("/" + destino).
+          if ! curl -sS --ssl-reqd --cacert "$FTP_CA_BUNDLE" --netrc-file "$netrc" --max-time 60 \
+                -Q "CWD /$destino" --list-only -o /dev/null "ftp://$FTP_SERVER/" 2>"$RUNNER_TEMP/erro"; then
+            echo "::error::O servidor não aceitou o caminho /$destino ($(tr -d '\n' < "$RUNNER_TEMP/erro")). Veja docs/DEPLOY.md (pastas apagadas)."
+            exit 1
+          fi
+          echo "::notice::Envio para $destino (caminho completo no servidor)."
+          echo "dir=$destino" >> "$GITHUB_OUTPUT"
+
       # A KingHost limita conexões seguidas do mesmo IP: pausa antes do envio.
       - name: Pausa antes do envio
         run: sleep 20
@@ -283,8 +305,9 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           local-dir: ./sites/${{ matrix.site.nome }}/dist/
-          # RELATIVO ("./homolog/"): o FTP da KingHost abre dentro de www, que não é a raiz "/".
-          server-dir: ./${{ matrix.site.pasta }}/
+          # ABSOLUTO (ex.: /www/homolog/), descoberto no passo "Conferir a pasta de destino": com caminho
+          # relativo, a ferramenta não consegue apagar pastas na KingHost (erro 550). Ver docs/DEPLOY.md.
+          server-dir: ${{ steps.destino.outputs.dir }}
           # Arquivos removidos do build também são removidos do servidor (só os que este deploy enviou;
           # o marcador e as pastas dos outros sites nunca são tocados).
           exclude: |
@@ -309,7 +332,7 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           local-dir: ./sites/${{ matrix.site.nome }}/dist/
-          server-dir: ./${{ matrix.site.pasta }}/
+          server-dir: ${{ steps.destino.outputs.dir }}
           exclude: |
             **/.git*
             **/.git*/**
@@ -328,7 +351,7 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           local-dir: ./sites/${{ matrix.site.nome }}/dist/
-          server-dir: ./${{ matrix.site.pasta }}/
+          server-dir: ${{ steps.destino.outputs.dir }}
           exclude: |
             **/.git*
             **/.git*/**
