@@ -13,6 +13,8 @@
     --emp-n200: #BEDDFF;   /* Empreende/-200: fundo do submenu, bordas claras */
     --emp-n300: #F4F9FF;   /* Empreende/-300: fundos claros */
     --texto-corpo: #262930;
+    /* AA: texto azul sobre o azul-claro #BEDDFF. #1158D4 dá 4,4:1 e #327CFE dá 2,8:1; #0745B2 dá 6,0:1. */
+    --aa-emp-texto-claro: #0745B2;
     --marinho: #001B4D;
 
     --secao-py: 64px;
@@ -57,6 +59,9 @@
     font-size: var(--fs-tag); font-weight: 700; line-height: 1; text-transform: uppercase; white-space: nowrap;
 }
 .etiqueta--solida { background: var(--emp-001); color: var(--branco); }
+/* Figma "Tags": fundo #BEDDFF, borda 0,5 px #1158D4, 22 px de altura. */
+.etiqueta--clara { min-height: 22px; background: var(--emp-n200); color: var(--aa-emp-texto-claro); box-shadow: inset 0 0 0 0.5px var(--emp-001); }
+.cabecalho-centro .etiqueta { align-self: center; }
 
 /* ---------- Botões ---------- */
 .botao {
@@ -68,6 +73,12 @@
 }
 .botao[href]:hover { background: var(--emp-100); }
 .botao:not([href]) { cursor: default; }
+.botao--escuro { background: var(--emp-150); }
+.botao--escuro[href]:hover { background: var(--emp-200); }
+.botao--largo { align-self: stretch; width: 100%; }
+.card-foto .botao, .card-foto__email { padding-inline: 16px; white-space: nowrap; }
+/* E-mail nos cartões: mesma caixa escura do Figma ("Botão (Empreende)" #05245C), mas é só texto, sem link. */
+.card-foto__email { display: flex; align-items: center; justify-content: center; min-height: 44px; margin: 0; border-radius: var(--radius-btn); background: var(--emp-150); font-size: var(--fs-botao); font-weight: 600; line-height: 1; } /* Figma: "Confira os pontos de atendimento" numa linha só */
 .botao--contorno { background: var(--branco); color: var(--emp-001); box-shadow: inset 0 0 0 1px var(--emp-001); }
 .botao--contorno[href]:hover { background: var(--emp-n200); color: var(--emp-100); }
 
@@ -111,6 +122,29 @@
 .lista-check__icone { flex: 0 0 18px; width: 18px; height: 18px; color: var(--emp-001); }
 .erro-404 .container { display: flex; }
 
+/* Faixa azul (Figma 412:33950): 64 px de respiro, 24 px entre os itens, borda azul em cima. */
+.faixa { padding-block: var(--secao-py); background: var(--emp-100); color: var(--branco); border-top: 1px solid var(--emp-001); }
+.faixa__inner { display: flex; flex-direction: column; gap: 24px; }
+.faixa .h-secao { color: var(--branco); }
+.faixa__texto { max-width: 544px; }
+.faixa__linha { width: 100%; height: 1px; margin: 0; border: 0; background: rgba(207, 230, 255, 0.2); }
+
+/* Atendimento ao empreendedor (Figma 412:24417) */
+.atendimento__inner { display: flex; flex-direction: column; align-items: center; gap: 40px; }
+.atendimento__cabecalho { gap: 16px; }
+.atendimento__cabecalho .texto-1 { max-width: 934px; color: var(--texto-corpo); }
+.atendimento__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; width: 100%; margin: 0; padding: 0; list-style: none; }
+.card-foto { display: flex; flex-direction: column; border-radius: var(--radius-md); overflow: hidden; background: var(--emp-100); }
+.card-foto__imagem { display: block; width: 100%; height: 172px; object-fit: cover; }
+.card-foto__corpo { display: flex; flex: 1 1 auto; flex-direction: column; gap: 28px; padding: 24px; color: var(--branco); }
+.card-foto__textos { display: flex; flex: 1 1 auto; flex-direction: column; gap: 19px; text-align: center; } /* Figma: linha em branco de 16 px entre título e texto */
+.card-foto .h-card { color: var(--branco); }
+.aviso {
+    width: 100%; margin: -16px 0 0; padding: 24px 40px; border-radius: var(--radius-md); /* Figma: 24 px entre cartões e aviso */
+    background: var(--emp-n200); color: var(--emp-100); text-align: center; font-size: var(--fs-body2); line-height: 1.25;
+}
+.aviso strong { margin-right: 4px; color: var(--aa-emp-texto-claro); }
+
 /* ==========================================================================
    Responsividade (o Figma só tem 1440 px)
    ========================================================================== */
@@ -119,6 +153,7 @@
     .hero__inner { flex-direction: column; align-items: stretch; }
     .hero--programa .hero__inner { padding-block: 48px; min-height: 0; align-items: stretch; }
     .hero__textos { width: 100% !important; }
+    .atendimento__cards { grid-template-columns: minmax(0, 1fr); max-width: 480px; }
     .selo { align-self: flex-start; }
     /* Alvos de toque de 44 px no celular/tablet (mesmas regras da Home) */
     .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 8px; }
@@ -132,6 +167,7 @@
     .selo { gap: 16px; padding: 12px 24px; }
     .selo img:first-child { width: 104px; }
     .selo img:last-child { width: 126px; }
+    .aviso { padding: 20px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

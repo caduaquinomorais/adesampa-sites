@@ -1,11 +1,14 @@
 ---
 /* Sampa Empreende — Figma: frame "Sampa Empreende" (412:24382). Textos: src/content/paginas/inicio.md. */
 import { getEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
 import BaseLayout from '@adesampa/ui/BaseLayout.astro';
 import { caminho } from '@adesampa/ui/caminhos';
 import { ambienteAtual, pagina, resolverDestino } from '@adesampa/ui/institucional';
 import Hero from '../components/Hero.astro';
 import Selo from '../components/Selo.astro';
+import Faixa from '../components/Faixa.astro';
+import Botao from '../components/Botao.astro';
 import { resolverLink } from '../lib/conteudo';
 import fundo from '../assets/fotos/hero-sampa-empreende.jpg';
 import logoEmpreende from '../assets/logos/sampa-empreende-horizontal.svg?url';
@@ -36,5 +39,32 @@ const home = resolverDestino(pagina('home'), ambienteAtual());
         <Selo slot="lado" />
     </Hero>
 
-    {/* As próximas seções (Apoio ao empreendedor, Atendimento, Orientação, Cursos, Finanças…) entram aqui. */}
+    {/* Faixa "Apoio ao empreendedor" (Figma 412:33950) */}
+    <Faixa titulo={p.apoio.titulo} texto={p.apoio.texto} id="apoio" />
+
+    {/* Atendimento ao empreendedor (Figma 412:24417) */}
+    <section class="secao atendimento" id="atendimento" aria-labelledby="titulo-atendimento">
+        <div class="container atendimento__inner">
+            <div class="cabecalho-centro atendimento__cabecalho">
+                <span class="etiqueta etiqueta--clara">{p.atendimento.etiqueta}</span>
+                <h2 id="titulo-atendimento" class="h-secao">{p.atendimento.titulo}</h2>
+                <p class="texto-1">{p.atendimento.texto}</p>
+            </div>
+            <ul class="atendimento__cards">
+                {p.atendimento.cards.map((card) => (
+                    <li class="card-foto">
+                        <Picture src={card.imagem} alt={card.imagemAlt} class="card-foto__imagem" formats={['avif', 'webp']} fallbackFormat="jpg" widths={[354, 708]} sizes="(max-width: 767px) 100vw, 354px" />
+                        <div class="card-foto__corpo">
+                            <div class="card-foto__textos">
+                                <h3 class="h-card">{card.titulo}</h3>
+                                <p class="texto-2">{card.texto}</p>
+                            </div>
+                            {card.botao ? <Botao texto={card.botao.texto} link={card.botao.link} largo /> : <p class="card-foto__email">{card.email}</p>}
+                        </div>
+                    </li>
+                ))}
+            </ul>
+            <p class="aviso"><strong>{p.atendimento.aviso.destaque}</strong> {p.atendimento.aviso.texto}</p>
+        </div>
+    </section>
 </BaseLayout>
