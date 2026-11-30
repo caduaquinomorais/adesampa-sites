@@ -22,6 +22,17 @@ Os deploys de b323ba7 e 2ce66d2 falharam no envio para a KingHost (os testes pas
 | `.github/workflows/testes.yml` | 244, 273–292, 308–310, 335, 354 | Descobre e confere o caminho completo; usa nas 3 tentativas de envio |
 | `docs/DEPLOY.md` | 44 | Problema conhecido: erro 550 ao apagar pastas |
 
+## Commit pendente — "Também pode interessar" com as 3 últimas notícias (30/11/2026)
+
+**Mensagem sugerida:** "Também pode interessar: 3 notícias mais recentes"
+
+Antes, a seção priorizava notícias da mesma categoria. Agora mostra as 3 mais recentes, de qualquer categoria, sem a notícia que está aberta.
+
+| Arquivo | Linhas | O quê |
+|---|---|---|
+| `sites/home/src/pages/comunicacao/noticias/[slug].astro` | 19–21 | Regra das 3 mais recentes |
+| `docs/DECISOES_HOME.md` · `base-de-conhecimento/05-cards-e-listas.md` | 73 · 86 | Documentação |
+
 ## 2ce66d2 — Destaques só com o Vai Tec; botão da Praça retirado (30/11/2026)
 
 | Arquivo | Linhas | O quê |

@@ -55,7 +55,6 @@ temas:
     - 'Visão sistêmica e inteligência de mercado'
     - 'Marketing digital, aquisição de clientes, growth e tração'
     - 'Pitch, storytelling e preparação para rodadas de negócios'
-    - 'Teste'
 
 quemPode:
   titulo: 'Quem pode se inscrever?'

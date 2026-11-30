@@ -70,7 +70,7 @@ No Figma, o mapa é uma imagem: um painel da unidade junto com um trecho do Goog
 - **Filtros:** cada categoria é uma página estática (`/comunicacao/noticias/categoria/<id>/`). Funcionam sem JavaScript.
 - **Busca:** usa um índice estático (`busca.json`, gerado no build) e roda no navegador, porque não há servidor de aplicação. Sem JavaScript, o campo de busca fica oculto.
 - **Página da notícia:** o título "Notícias" do topo não é o `<h1>`. O `<h1>` é o título da notícia, para que haja um único `<h1>` por página.
-- **Imagem e "Também pode interessar":** a imagem só aparece se a notícia tiver uma. A seção "Também pode interessar" só aparece se houver outras notícias.
+- **Imagem e "Também pode interessar":** a imagem só aparece se a notícia tiver uma. A seção "Também pode interessar" só aparece se houver outras notícias e mostra as **3 mais recentes** de qualquer categoria, sem a própria notícia (até 30/11/2026, priorizava a mesma categoria).
 - **Cards de exemplo do Figma:** os cards em *Lorem ipsum* **não** foram publicados. Só a notícia real do Figma, "Mais Mulheres", foi incluída.
 
 ## H-07 — Responsividade (o Figma só tem 1440 px)
