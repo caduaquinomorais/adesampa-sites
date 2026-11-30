@@ -16,6 +16,10 @@ export function resolverLink(link: string): string {
 /** Atributos de <a> para um link do conteúdo (href ou data-link-pendente). */
 export const attrs = (link: string) => atributosLink(resolverLink(link));
 
+/** Divide um texto em trechos normais e em negrito (**assim**). Ex.: [{ texto: 'a ', negrito: false }, …]. */
+export const trechos = (texto: string): { texto: string; negrito: boolean }[] =>
+  texto.split(/\*\*(.+?)\*\*/g).map((t, i) => ({ texto: t, negrito: i % 2 === 1 })).filter((t) => t.texto !== '');
+
 /** Divide um texto em parágrafos (linha em branco entre eles). */
 export const paragrafos = (texto: string): string[] =>
   texto.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);

@@ -145,6 +145,25 @@
 }
 .aviso strong { margin-right: 4px; color: var(--aa-emp-texto-claro); }
 
+/* Orientação empresarial (Figma 412:24432): fundo azul bem claro, texto à esquerda e cartão à direita. */
+.orientacao { padding-block: 78px; background: var(--emp-n300); border-block: 1px solid var(--emp-n200); }
+.orientacao__inner { display: flex; justify-content: space-between; align-items: center; gap: 40px; }
+.orientacao__textos { display: flex; flex-direction: column; gap: 32px; width: 508px; max-width: 100%; }
+.orientacao__cabecalho { display: flex; flex-direction: column; gap: 16px; }
+.orientacao__cabecalho .texto-1 { color: var(--texto-corpo); }
+.orientacao__cabecalho strong { font-weight: 700; }
+
+/* Cartão branco com itens de ícone + título + texto, separados por linhas (Figma 412:24439). */
+.lista-icones {
+    display: flex; flex-direction: column; width: 543px; max-width: 100%; margin: 0; padding: 40px; list-style: none;
+    background: var(--branco); border: 1px solid var(--emp-n200); border-radius: var(--radius-md); color: var(--texto-corpo);
+}
+.lista-icones__item { display: flex; flex-direction: column; gap: 16px; }
+.lista-icones__item + .lista-icones__item { margin-top: 26px; padding-top: 26px; border-top: 1px solid var(--emp-n200); } /* Figma: 16 + 10 px de cada lado da linha */
+.lista-icones__item:last-child { gap: 12px; }
+.lista-icones__titulo { display: flex; align-items: center; gap: 8px; margin: 0; font-size: var(--fs-h5); font-weight: 700; line-height: 1.2; }
+.lista-icones__titulo img { flex: 0 0 30px; width: 30px; height: 30px; }
+
 /* ==========================================================================
    Responsividade (o Figma só tem 1440 px)
    ========================================================================== */
@@ -154,6 +173,9 @@
     .hero--programa .hero__inner { padding-block: 48px; min-height: 0; align-items: stretch; }
     .hero__textos { width: 100% !important; }
     .atendimento__cards { grid-template-columns: minmax(0, 1fr); max-width: 480px; }
+    .orientacao { padding-block: var(--secao-py); }
+    .orientacao__inner { flex-direction: column; align-items: stretch; }
+    .orientacao__textos, .lista-icones { width: 100%; }
     .selo { align-self: flex-start; }
     /* Alvos de toque de 44 px no celular/tablet (mesmas regras da Home) */
     .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 8px; }
@@ -168,6 +190,7 @@
     .selo img:first-child { width: 104px; }
     .selo img:last-child { width: 126px; }
     .aviso { padding: 20px; }
+    .lista-icones { padding: 24px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

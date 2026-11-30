@@ -40,6 +40,18 @@ const inicio = defineCollection({
       }).refine((c) => Boolean(c.botao) !== Boolean(c.email), 'Cada cartão precisa de "botao" ou de "email" (só um dos dois).')).min(1),
       aviso: z.object({ destaque: z.string(), texto: z.string() }),
     }),
+    orientacao: z.object({
+      etiqueta: z.string(),
+      titulo: z.string(),
+      /** Trechos entre **asteriscos duplos** saem em negrito. */
+      texto: z.string(),
+      botao,
+      itens: z.array(z.object({
+        icone: z.enum(['atendimento-personalizado', 'acompanhamento-periodico', 'visitas-no-local']),
+        titulo: z.string(),
+        texto: z.string(),
+      })).min(1),
+    }),
   }),
 });
 

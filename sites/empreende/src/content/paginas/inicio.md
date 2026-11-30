@@ -11,7 +11,7 @@ hero:
 # Quando cada seção for montada, o link vira a âncora dela (ex.: '#atendimento').
 submenu:
   - { rotulo: 'Atendimento ao empreendedor', link: '#atendimento' }
-  - { rotulo: 'Orientação empresarial', link: '' }
+  - { rotulo: 'Orientação empresarial', link: '#orientacao' }
   - { rotulo: 'Curso fábrica de negócios', link: '' }
   - { rotulo: 'Curso de gestão de negócios', link: '' }
   - { rotulo: 'Linhas de crédito', link: '' }
@@ -47,4 +47,22 @@ atendimento:
   aviso:
     destaque: 'Atenção!'
     texto: 'Os analistas de negócios do Sampa Empreende sempre estão de uniforme e crachá.'
+
+# Texto à esquerda + cartão branco com itens à direita. Trechos entre **asteriscos** ficam em negrito.
+# Ícones disponíveis: atendimento-personalizado, acompanhamento-periodico, visitas-no-local.
+orientacao:
+  etiqueta: 'Apoio integral'
+  titulo: 'Orientação empresarial'
+  texto: 'Nossos analistas de negócios oferecem suporte em áreas como **gestão do negócio, finanças, vendas, marketing e acesso a crédito**. O objetivo é ajudar você, empreendedor, a identificar desafios, aprimorar processos e adotar práticas que favoreçam a saúde financeira e o crescimento da sua empresa.'
+  botao: { texto: 'Inscreva-se pelo formulário', link: '' } # TODO-LINK: formulário de inscrição
+  itens:
+    - icone: atendimento-personalizado
+      titulo: 'Atendimento personalizado:'
+      texto: 'Cada negócio recebe orientações de acordo com suas necessidades. A equipe apresenta alternativas e recomenda ações para melhorar a gestão e ampliar a competitividade.'
+    - icone: acompanhamento-periodico
+      titulo: 'Acompanhamento periódico:'
+      texto: 'Visitamos seu empreendimento em diferentes etapas do atendimento para acompanhar a evolução do negócio, avaliar os resultados e indicar novos caminhos.'
+    - icone: visitas-no-local
+      titulo: 'Visitas no local:'
+      texto: 'Oferecemos suporte presencial para auxiliar na aplicação de melhorias na rotina, na organização e na gestão.'
 ---
