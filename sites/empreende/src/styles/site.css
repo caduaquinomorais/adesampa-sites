@@ -117,13 +117,17 @@
 /* ==========================================================================
    Página Sampa Empreende
    ========================================================================== */
+/* Lista com check (Figma "Group 155": círculo #1158D4 de 17,7 × 17 px). */
 .lista-check { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 4px 0; list-style: none; }
-.lista-check li { display: flex; align-items: center; gap: 11px; font-size: var(--fs-body2); line-height: 1.25; color: var(--texto-corpo); }
-.lista-check__icone { flex: 0 0 18px; width: 18px; height: 18px; color: var(--emp-001); }
+.lista-check li { display: flex; align-items: center; gap: 11.6px; font-size: var(--fs-body2); line-height: 1.25; color: var(--texto-corpo); }
+.lista-check img { flex: 0 0 17.735px; width: 17.735px; height: 17px; }
 .erro-404 .container { display: flex; }
 
 /* Faixa azul (Figma 412:33950): 64 px de respiro, 24 px entre os itens, borda azul em cima. */
-.faixa { padding-block: var(--secao-py); background: var(--emp-100); color: var(--branco); border-top: 1px solid var(--emp-001); }
+.faixa { padding-block: var(--secao-py); color: var(--branco); }
+.faixa--media { background: var(--emp-100); border-top: 1px solid var(--emp-001); }
+.faixa--escura { background: var(--emp-200); }
+.faixa--escura .h-secao { line-height: 1.2; } /* Figma: "Cursos" com 47 px de altura */
 .faixa__inner { display: flex; flex-direction: column; gap: 24px; }
 .faixa .h-secao { color: var(--branco); }
 .faixa__texto { max-width: 544px; }
@@ -164,6 +168,22 @@
 .lista-icones__titulo { display: flex; align-items: center; gap: 8px; margin: 0; font-size: var(--fs-h5); font-weight: 700; line-height: 1.2; }
 .lista-icones__titulo img { flex: 0 0 30px; width: 30px; height: 30px; }
 
+/* Situação das inscrições: bolinha (verde = abertas; amarela = em breve) + etiqueta. */
+.status { display: flex; align-items: center; gap: 8px; margin: 0; }
+.status__bolinha { flex: 0 0 20px; width: 20px; height: 20px; border-radius: 50%; background: #09BF1E; box-shadow: inset 0 0 0 0.5px #0D961D; }
+.status--amarelo .status__bolinha { background: #EDB500; box-shadow: inset 0 0 0 0.5px #AD8503; }
+
+/* Curso (Figma 412:24469 e 412:24505): foto de 508 px à esquerda, textos de 543 px à direita. */
+.curso { padding-block: 62px; }
+.curso--clara { background: var(--emp-n300); border-block: 1px solid var(--emp-n200); }
+.curso__inner { display: flex; justify-content: space-between; align-items: stretch; gap: 40px; }
+.curso__foto { flex: 0 0 508px; overflow: hidden; border: 1px solid var(--emp-n200); border-radius: var(--radius-lg); }
+.curso__foto picture, .curso__foto img { display: block; width: 100%; height: 100%; }
+.curso__foto img { object-fit: cover; object-position: center; }
+.curso__foto--baixo img { object-position: center bottom; }
+.curso__textos { display: flex; flex-direction: column; gap: 20px; width: 543px; max-width: 100%; }
+.curso__textos .texto-1 { color: var(--texto-corpo); }
+
 /* ==========================================================================
    Responsividade (o Figma só tem 1440 px)
    ========================================================================== */
@@ -176,6 +196,10 @@
     .orientacao { padding-block: var(--secao-py); }
     .orientacao__inner { flex-direction: column; align-items: stretch; }
     .orientacao__textos, .lista-icones { width: 100%; }
+    .curso { padding-block: var(--secao-py); }
+    .curso__inner { flex-direction: column; }
+    .curso__foto { flex-basis: auto; max-width: 640px; aspect-ratio: 508 / 376; }
+    .curso__textos { width: 100%; }
     .selo { align-self: flex-start; }
     /* Alvos de toque de 44 px no celular/tablet (mesmas regras da Home) */
     .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 8px; }

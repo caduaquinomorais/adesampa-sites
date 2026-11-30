@@ -9,7 +9,9 @@ import Hero from '../components/Hero.astro';
 import Selo from '../components/Selo.astro';
 import Faixa from '../components/Faixa.astro';
 import Botao from '../components/Botao.astro';
-import { resolverLink, trechos } from '../lib/conteudo';
+import Curso from '../components/Curso.astro';
+import Trechos from '../components/Trechos.astro';
+import { resolverLink } from '../lib/conteudo';
 import iconeAtendimento from '../assets/icones/atendimento-personalizado.svg?url';
 import iconeAcompanhamento from '../assets/icones/acompanhamento-periodico.svg?url';
 import iconeVisitas from '../assets/icones/visitas-no-local.svg?url';
@@ -84,7 +86,7 @@ const ICONES = {
                 <div class="orientacao__cabecalho">
                     <span class="etiqueta etiqueta--clara">{p.orientacao.etiqueta}</span>
                     <h2 id="titulo-orientacao" class="h-secao">{p.orientacao.titulo}</h2>
-                    <p class="texto-1">{trechos(p.orientacao.texto).map((t) => (t.negrito ? <strong>{t.texto}</strong> : t.texto))}</p>
+                    <p class="texto-1"><Trechos texto={p.orientacao.texto} /></p>
                 </div>
                 <Botao texto={p.orientacao.botao.texto} link={p.orientacao.botao.link} />
             </div>
@@ -101,4 +103,8 @@ const ICONES = {
             </ul>
         </div>
     </section>
+
+    {/* Cursos: faixa (Figma 412:33878) + um bloco por curso (412:24469, 412:24505) */}
+    <Faixa titulo={p.cursosFaixa.titulo} texto={p.cursosFaixa.texto} id="cursos" variante="escura" />
+    {p.cursos.map((curso, i) => <Curso {...curso} clara={i % 2 === 1} />)}
 </BaseLayout>

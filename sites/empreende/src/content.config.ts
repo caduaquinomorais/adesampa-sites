@@ -52,6 +52,21 @@ const inicio = defineCollection({
         texto: z.string(),
       })).min(1),
     }),
+    cursosFaixa: faixa,
+    cursos: z.array(z.object({
+      /** Âncora do curso na página (ex.: 'curso-fabrica' → #curso-fabrica). */
+      id: z.string().regex(/^[a-z0-9-]+$/, 'Use só letras minúsculas, números e hífen.'),
+      /** verde = inscrições abertas; amarelo = em breve. */
+      status: z.object({ texto: z.string(), cor: z.enum(['verde', 'amarelo']) }),
+      titulo: z.string(),
+      texto: z.string(),
+      /** Itens com check. *Asteriscos* = itálico. */
+      itens: z.array(z.string()).min(1),
+      botao,
+      imagem: image(),
+      imagemAlt: z.string(),
+      imagemFoco: z.enum(['centro', 'baixo']).default('centro'),
+    })).min(1),
   }),
 });
 

@@ -12,8 +12,8 @@ hero:
 submenu:
   - { rotulo: 'Atendimento ao empreendedor', link: '#atendimento' }
   - { rotulo: 'Orientação empresarial', link: '#orientacao' }
-  - { rotulo: 'Curso fábrica de negócios', link: '' }
-  - { rotulo: 'Curso de gestão de negócios', link: '' }
+  - { rotulo: 'Curso fábrica de negócios', link: '#curso-fabrica' }
+  - { rotulo: 'Curso de gestão de negócios', link: '#curso-gestao' }
   - { rotulo: 'Linhas de crédito', link: '' }
   - { rotulo: 'Educação financeira', link: '' }
   - { rotulo: 'Consultoria em gestão financeira', link: '' }
@@ -65,4 +65,39 @@ orientacao:
     - icone: visitas-no-local
       titulo: 'Visitas no local:'
       texto: 'Oferecemos suporte presencial para auxiliar na aplicação de melhorias na rotina, na organização e na gestão.'
+
+# Faixa azul-escura antes dos cursos.
+cursosFaixa:
+  titulo: 'Cursos'
+  texto: 'Formações gratuitas para quem deseja empreender do zero, aprimorar a gestão ou desenvolver novas habilidades.'
+
+# Cada curso vira um bloco com foto (fundo branco e azul-claro alternados).
+# status.cor: verde (inscrições abertas) ou amarelo (em breve). Nos itens, *asteriscos* = itálico.
+# imagemFoco: parte da foto que aparece quando ela é cortada (centro ou baixo).
+cursos:
+  - id: curso-fabrica
+    status: { texto: 'Inscrições abertas', cor: verde }
+    titulo: 'Curso fábrica de negócios'
+    texto: 'Curso de empreendedorismo do zero, que ensina a criar e gerir negócios, voltado para quem deseja tirar uma ideia do papel ou fortalecer o seu empreendimento.'
+    itens:
+      - 'Turmas em várias regiões da cidade'
+      - 'Apostila de exercícios'
+      - 'Acompanhamento e suporte inicial'
+      - 'Kit lanche em todas as aulas'
+    botao: { texto: 'Saiba mais e inscreva-se', link: '' } # TODO-LINK: página/inscrição do Curso fábrica de negócios
+    imagem: ../../assets/fotos/curso-fabrica-de-negocios.jpg
+    imagemAlt: 'Professora sorridente conversa com uma aluna numa sala de aula; ao fundo, um aluno faz anotações.'
+  - id: curso-gestao
+    status: { texto: 'Novas turmas em janeiro', cor: amarelo }
+    titulo: 'Curso de gestão de negócios'
+    texto: 'Curso para quem já empreende e quer profissionalizar seu negócio. Com metodologia prática, aborda temas como planejamento, vendas, finanças, comunicação, inteligência artificial e proteção jurídica.'
+    itens:
+      - 'Turmas em várias regiões da cidade'
+      - 'Apostila de exercícios'
+      - 'Duas mentorias coletivas'
+      - '*Coffee break* na 1ª e última aula'
+    botao: { texto: 'Saiba mais e inscreva-se', link: '' } # TODO-LINK: página/inscrição do Curso de gestão de negócios
+    imagem: ../../assets/fotos/curso-gestao-de-negocios.jpg
+    imagemAlt: 'Empreendedora sorridente segura livros diante de uma estante.'
+    imagemFoco: baixo
 ---

@@ -16,9 +16,20 @@ export function resolverLink(link: string): string {
 /** Atributos de <a> para um link do conteúdo (href ou data-link-pendente). */
 export const attrs = (link: string) => atributosLink(resolverLink(link));
 
-/** Divide um texto em trechos normais e em negrito (**assim**). Ex.: [{ texto: 'a ', negrito: false }, …]. */
-export const trechos = (texto: string): { texto: string; negrito: boolean }[] =>
-  texto.split(/\*\*(.+?)\*\*/g).map((t, i) => ({ texto: t, negrito: i % 2 === 1 })).filter((t) => t.texto !== '');
+/**
+ * Divide um texto em trechos normais, em negrito (**assim**) e em itálico (*assim*).
+ * Ex.: 'a **b** *c*' → [{ texto: 'a ', estilo: 'normal' }, { texto: 'b', estilo: 'negrito' }, …].
+ */
+export function trechos(texto: string): { texto: string; estilo: 'normal' | 'negrito' | 'italico' }[] {
+  return texto
+    .split(/(\*\*.+?\*\*|\*.+?\*)/g)
+    .filter((t) => t !== '')
+    .map((t) => {
+      if (t.startsWith('**') && t.endsWith('**') && t.length > 4) return { texto: t.slice(2, -2), estilo: 'negrito' as const };
+      if (t.startsWith('*') && t.endsWith('*') && t.length > 2) return { texto: t.slice(1, -1), estilo: 'italico' as const };
+      return { texto: t, estilo: 'normal' as const };
+    });
+}
 
 /** Divide um texto em parágrafos (linha em branco entre eles). */
 export const paragrafos = (texto: string): string[] =>
