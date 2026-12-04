@@ -22,6 +22,28 @@ Os deploys de b323ba7 e 2ce66d2 falharam no envio para a KingHost (os testes pas
 | `.github/workflows/testes.yml` | 244, 273–292, 308–310, 335, 354 | Descobre e confere o caminho completo; usa nas 3 tentativas de envio |
 | `docs/DEPLOY.md` | 44 | Problema conhecido: erro 550 ao apagar pastas |
 
+## Commit pendente — Limpeza de código sem uso (04/12/2026)
+
+**Mensagem sugerida:** "Remove código sem uso (painel do mapa do Teia, estilo de erro e ícones antigos)"
+
+Revisão de código sem uso e do que fica visível no navegador (F12). Nada sensível foi encontrado no que vai para o ar. Saiu o que sobrou do painel da unidade do mapa do Teia (estilos e script do seletor), que deixou de aparecer quando o cartão ficou só com o mapa. Saíram também uma regra repetida, um estilo de erro sem uso e dois ícones que nenhuma página usava. Os dados das unidades em `teia.md` continuam.
+
+| Arquivo | Linhas | O quê |
+|---|---|---|
+| `sites/teia/src/styles/site.css` | só remoções (antigas 108, 168–182, 262, 290) e 216 | Estilos do painel/seletor, `.hero--error` e `.map-card__frame` repetido; comentário atualizado |
+| `sites/teia/src/scripts/teia.ts` | 49–53 | Script do seletor de unidade removido; comentário atualizado |
+| `sites/home/src/assets/icones/chevron-dir.svg`, `chevron-esq.svg` | apagados | Ícones sem uso |
+
+## Commit pendente — Novo mapa do Teia (04/12/2026)
+
+**Mensagem sugerida:** "Teia: novo mapa das unidades e texto do botão"
+
+Troca do mapa do Google (My Maps) na página do Teia e do texto do botão ("Mapa das unidades"). O endereço tinha vindo com `%22` no fim (aspa copiada do código `<iframe>`) e o site não gerava: foi removido.
+
+| Arquivo | Linhas | O quê |
+|---|---|---|
+| `sites/teia/src/content/paginas/teia.md` | 37, 44 | Texto do botão e endereço do mapa |
+
 ## Commit pendente — "Também pode interessar" com as 3 últimas notícias (30/11/2026)
 
 **Mensagem sugerida:** "Também pode interessar: 3 notícias mais recentes"

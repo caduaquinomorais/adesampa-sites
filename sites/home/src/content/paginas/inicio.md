@@ -45,7 +45,7 @@ teia:
   mapa: ../../assets/fotos/teia-mapa.png
   mapaAlt: 'Mapa de São Paulo com a unidade TEIA Parque Novo Mundo (zona Norte), na Av. Ernesto Augusto Lopes, 100 – Parque Vila Maria.'
   mapaLink: 'https://oranilom.com.br/homolog/teia/#mapa'
-  mapaEmbed: 'https://www.google.com/maps/d/embed?mid=1VKpbJmE27aZ-ZaMqH6xwHOgXpnaUiWw&ehbc=2E312F'
+  mapaEmbed: 'https://www.google.com/maps/d/embed?mid=1MlCRcQGD6YysnQW93-yHCL6amh-iRUU&ehbc=2E312F'
   mapaBotao: 'Ver mapa interativo'
 
 produtos:

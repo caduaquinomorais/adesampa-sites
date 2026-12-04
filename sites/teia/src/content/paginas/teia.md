@@ -9,8 +9,6 @@ banner:
   titulo: 'Teia'
   texto: 'Um programa gratuito do Sampa Empreende, ligado à Prefeitura de São Paulo e executado pela Ade Sampa, que ajuda pequenos empreendedores e MEIs.'
 
-# Uma seção por espaço (a âncora é o endereço do submenu: #coworking etc.).
-# Com 2 ou mais fotos, aparecem os pontinhos do carrossel.
 espacos:
   - ancora: coworking
     etiqueta: 'Uso 100% gratuito'
@@ -36,14 +34,14 @@ espacos:
     texto: 'Infraestrutura voltada a músicos locais e produtores independentes. Isolamento acústico reforçado, monitores de áudio de precisão, interface de gravação profissional e bateria residente em unidades selecionadas.'
     fotos:
       - { imagem: ../../assets/fotos/foto-musica.jpg, alt: 'Estúdio de música do Teia com iluminação azul e tratamento acústico' }
-textoBotaoMapa: 'Mapa dos Teias'
+textoBotaoMapa: 'Mapa das unidades'
 textoBotaoAgendamento: 'Faça seu agendamento'
 
 mapa:
   titulo: 'Encontre o Teia mais próximo de você'
   texto: 'Espaços estruturados com Wi-Fi veloz, computadores, salas de reunião compartilhadas e suporte técnico nas regiões periféricas e centrais de São Paulo.'
   botao: 'Faça seu agendamento'
-  embed: 'https://www.google.com/maps/d/embed?mid=1VKpbJmE27aZ-ZaMqH6xwHOgXpnaUiWw&ehbc=2E312F'
+  embed: 'https://www.google.com/maps/d/embed?mid=1MlCRcQGD6YysnQW93-yHCL6amh-iRUU&ehbc=2E312F'
   botaoInterativo: 'Ver mapa interativo'
   rotulos:
     unidade: 'Unidade'
@@ -51,7 +49,6 @@ mapa:
     classificacao: 'Classificação'
     status: 'Atendimento Funcionando?'
     endereco: 'Endereço'
-  # Com mais de uma unidade, aparece um seletor para o visitante escolher.
   unidades:
     - nome: 'TEIA Parque Novo Mundo'
       zona: 'Norte I'

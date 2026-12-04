@@ -46,26 +46,13 @@ for (const galeria of document.querySelectorAll<HTMLElement>('[data-gallery]')) 
   });
 }
 
-// ---------- Mapa: troca de unidade (com 2 ou mais unidades) ----------
-const cartao = document.querySelector<HTMLElement>('.map-card');
-const seletor = cartao?.querySelector<HTMLSelectElement>('[data-map-select]');
-if (cartao && seletor) {
-  const titulo = cartao.querySelector<HTMLElement>('[data-map-title]');
-  seletor.addEventListener('change', () => {
-    for (const unidade of cartao.querySelectorAll<HTMLElement>('[data-map-unit]')) {
-      const escolhida = unidade.dataset.mapUnit === seletor.value;
-      unidade.hidden = !escolhida;
-      if (escolhida && titulo) titulo.textContent = unidade.dataset.mapName ?? '';
-    }
-  });
-}
-
 // ---------- Mapa interativo (Google My Maps), carregado sozinho ----------
 // A prévia (imagem) vira o mapa do Google quando a pessoa chega perto da seção (300 px antes de aparecer).
-// O painel com os dados da unidade continua ao lado. Decisão H-16 (docs/DECISOES_HOME.md): antes era só no
+// O cartão mostra só o mapa (TE-01). Decisão H-16 (docs/DECISOES_HOME.md): antes era só no
 // clique (LGPD); agora o Google carrega para quem rolar até o mapa, o que deve constar na política de privacidade.
 // Navegador sem IntersectionObserver (muito antigo): aparece o botão, como antes.
 // A CSP (public/.htaccess) libera frame-src só para https://www.google.com.
+const cartao = document.querySelector<HTMLElement>('.map-card');
 if (cartao) {
   const previa = cartao.querySelector<HTMLElement>('.map-card__previa');
   const botao = cartao.querySelector<HTMLButtonElement>('[data-mapa-botao]');

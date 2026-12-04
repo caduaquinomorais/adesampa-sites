@@ -105,7 +105,6 @@ body { overflow-x: clip; }
 }
 .hero__logos img:first-child { width: 136.6px; height: 23.571px; }
 .hero__logos img:last-child { width: 165.893px; height: 52.312px; }
-.hero--error .hero__content { gap: var(--sp-32); }
 
 .breadcrumb ol { display: flex; flex-wrap: wrap; font-size: var(--fs-caption); line-height: 1.25; }
 .breadcrumb li { display: flex; align-items: center; }
@@ -165,21 +164,6 @@ body { overflow-x: clip; }
     overflow: hidden; background: var(--mapa-painel-fundo); color: #212121;
 }
 .map-card--full { grid-template-columns: 1fr; }
-.map-card__panel { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; font-size: 13px; }
-.map-card__header {
-    flex: 0 0 auto; display: flex; align-items: center; min-height: 46px; padding: 8px 16px;
-    background: var(--mapa-painel-topo); color: var(--branco); font-size: 14px; font-weight: 500;
-}
-.map-card__select-label { padding: 10px 16px 4px; font-size: 12px; color: #616161; }
-.map-card__select {
-    margin: 0 16px 4px; min-height: 36px; padding: 0 8px;
-    border: 1px solid var(--teia-300); border-radius: var(--radius-btn); background: var(--branco);
-}
-.map-card__details { padding: 8px 16px 12px; }
-.map-card__details > div { padding: 8px 0; }
-.map-card__details dt { font-size: 12px; color: #616161; margin-bottom: 4px; } /* #9E9E9E da imagem não atinge WCAG AA (D-13) */
-.map-card__details dd { font-size: 13px; line-height: 1.35; }
-.map-card__frame { width: 100%; height: 100%; border: 0; background: #E5E3DF; }
 
 /* ==========================================================================
    Dúvidas frequentes (Frame 296)
@@ -228,7 +212,7 @@ body { overflow-x: clip; }
 .doc-card__text { display: flex; flex-direction: column; gap: var(--sp-8); min-height: 141px; } /* altura do bloco de texto no Figma */
 .doc-card .btn { min-width: 132px; }
 
-/* ---------- Mapa interativo (novo no monorepo): prévia + botão; o clique troca pelo Google My Maps ---------- */
+/* ---------- Mapa interativo: prévia que vira o Google My Maps ao chegar perto (H-16); botão só sem IntersectionObserver ---------- */
 .map-card__previa { position: relative; min-height: 0; background: #E5E3DF; }
 .map-card__previa picture, .map-card__previa img { width: 100%; height: 100%; object-fit: cover; }
 .map-card__botao { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25); }
@@ -259,7 +243,6 @@ body { overflow-x: clip; }
     .map-section__title { min-height: 0; }
     .map-card { flex: none; width: 100%; aspect-ratio: auto; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 354px; }
     .map-card--full { grid-template-columns: 1fr; min-height: 420px; }
-    .map-card__select { min-height: 44px; }
     .faq__question { min-height: 44px; }
     .doc-card__text { min-height: 0; }
     /* Alvos de toque de 44 px (mesmas regras da Home) */
@@ -287,7 +270,6 @@ body { overflow-x: clip; }
     .map-section__text { align-items: stretch; }
     .map-card { grid-template-columns: 1fr; grid-template-rows: auto 300px; }
     .map-card--full { grid-template-rows: 420px; }
-    .map-card__panel { overflow: visible; }
     .faq__item { padding: var(--sp-24) var(--sp-16) var(--sp-24) var(--sp-24); }
     .rules__box { padding: var(--sp-32) var(--sp-16) var(--sp-40); gap: var(--sp-32); border-radius: var(--radius-md); }
     .rules__cards, .rules__cards:has(> :only-child) { grid-template-columns: 1fr; }
