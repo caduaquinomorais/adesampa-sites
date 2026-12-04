@@ -83,7 +83,7 @@ Arquivos em [sites/home/src/content/](../sites/home/src/content/).
    - `rascunho: true`: deixa a notícia **fora** do site até você tirar essa linha.
 3. Depois do segundo `---`, escreva o texto, com uma linha em branco entre os parágrafos. Link: `[texto do link](https://…)`.
 
-A notícia aparece **sozinha** na página Comunicação (entre as 6 mais recentes), na lista completa, na categoria, na busca e em "Também pode interessar".
+A notícia aparece **sozinha** na página Comunicação (entre as 6 mais recentes), na lista completa, na categoria, na busca e em "Também pode interessar" (que mostra as 3 notícias mais recentes, sem a que está aberta).
 
 > ⚠️ **Não apague nem renomeie** a notícia `01-cred-sampa-fundo-de-aval.md`: o teste do Figma usa essa notícia como modelo. Se ela precisar sair, avise quem cuida dos testes, para atualizar o [figma-home.json](../tests/visual/figma-home.json).
 
