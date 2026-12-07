@@ -69,6 +69,15 @@ export const SITES = congelar({
     pastaFtp: { teste: 'homolog/sampa-tech', producao: 'homolog/sampa-tech' },
     publicar: true,
   },
+  empreende: {
+    rotulo: 'Sampa Empreende',
+    url: {
+      teste: 'https://oranilom.com.br/homolog/sampa-empreende/',
+      producao: 'https://oranilom.com.br/homolog/sampa-empreende/',
+    },
+    pastaFtp: { teste: 'homolog/sampa-empreende', producao: 'homolog/sampa-empreende' },
+    publicar: true,
+  },
   teia: {
     rotulo: 'Teia',
     // Versão nova (monorepo) em homolog/teia/, para conferência. O Teia atual (www/teia/, projeto teia-teste)
