@@ -11,20 +11,27 @@ O que foi feito em cada commit, do mais recente para o mais antigo, com os arqui
 
 ---
 
-## Commit pendente — Deploy volta a apagar pastas no servidor (30/11/2026)
+## Commit pendente — Sampa Empreende ligado ao menu, documentado e com teste do Figma (07/12/2026)
 
-**Mensagem sugerida:** "Deploy: caminho completo no FTP para conseguir apagar pastas removidas"
+**Mensagem sugerida:** "Sampa Empreende: links no menu, rodapé e eixos, documentação e teste do Figma"
 
-Os deploys de b323ba7 e 2ce66d2 falharam no envio para a KingHost (os testes passaram). A ferramenta de envio não conseguia apagar no servidor as pastas que saíram do site (categoria "Editais e chamadas" e notícias de teste), por usar um caminho errado (`/homolog/…` em vez de `/www/homolog/…`). Agora o deploy descobre o caminho completo da pasta e o usa no envio.
+O site Sampa Empreende entrou pelo merge `119a1b5` (branch `site-empreende`). Agora o logo e os 7 itens do Sampa Empreende no Menu de projetos, os 7 links da coluna do rodapé e o card do eixo na Início/Sobre apontam para o site e suas seções. Antes, os itens do menu ficavam escondidos por não terem link. Também ganhou documentação e um teste de comparação com o Figma (13 seções, todas a até 2 px).
 
 | Arquivo | Linhas | O quê |
 |---|---|---|
-| `.github/workflows/testes.yml` | 244, 273–292, 308–310, 335, 354 | Descobre e confere o caminho completo; usa nas 3 tentativas de envio |
-| `docs/DEPLOY.md` | 44 | Problema conhecido: erro 550 ao apagar pastas |
+| `packages/ui/src/data/institucional.ts` | 242–252, 355–362 | Links do Empreende no menu e no rodapé (âncoras das seções) |
+| `sites/home/src/components/Eixos.astro` | 34 | Card "Sampa Empreende" leva ao site |
+| `tests/visual/figma-empreende.json` · `tests/visual/reference/empreende/sampa-empreende-1440.png` | arquivos novos | Teste do Figma e imagem de referência |
+| `docs/CONTEUDO_EMPREENDE.md` · `docs/DECISOES_EMPREENDE.md` · `base-de-conhecimento/12-mapa-sampa-empreende.md` | arquivos novos | Guias do site novo (E-01 a E-06, pendências P-E1 e P-E2) |
+| `README.md` · `DOCUMENTACAO.md` · `docs/DEPLOY.md` · `docs/FIGMA.md` · `docs/DECISOES_HOME.md` · `base-de-conhecimento/04-mapa-compartilhado.md` | tabelas de sites, índice, pastas FTP, frames, H-menu, exemplo | Site novo citado onde os outros são |
 
-## Commit pendente — Limpeza de código sem uso (04/12/2026)
+## 119a1b5 — Merge da branch site-empreende (07/12/2026)
 
-**Mensagem sugerida:** "Remove código sem uso (painel do mapa do Teia, estilo de erro e ícones antigos)"
+Site Sampa Empreende (`sites/empreende/`, página única), feito por brunappontes em 8 commits (30/11 a 04/12/2026). Sem conflitos com a `main`. 36 arquivos, quase todos novos; no código compartilhado, só o registro do site em `institucional.ts` (`SITES.empreende`).
+
+## 5aa2b5a e b12019e — Limpeza de código sem uso (04/12/2026)
+
+Os 2 ícones apagados foram no 5aa2b5a; o resto, no b12019e.
 
 Revisão de código sem uso e do que fica visível no navegador (F12). Nada sensível foi encontrado no que vai para o ar. Saiu o que sobrou do painel da unidade do mapa do Teia (estilos e script do seletor), que deixou de aparecer quando o cartão ficou só com o mapa. Saíram também uma regra repetida, um estilo de erro sem uso e dois ícones que nenhuma página usava. Os dados das unidades em `teia.md` continuam.
 
@@ -34,9 +41,7 @@ Revisão de código sem uso e do que fica visível no navegador (F12). Nada sens
 | `sites/teia/src/scripts/teia.ts` | 49–53 | Script do seletor de unidade removido; comentário atualizado |
 | `sites/home/src/assets/icones/chevron-dir.svg`, `chevron-esq.svg` | apagados | Ícones sem uso |
 
-## Commit pendente — Novo mapa do Teia (04/12/2026)
-
-**Mensagem sugerida:** "Teia: novo mapa das unidades e texto do botão"
+## b12019e — Novo mapa do Teia (04/12/2026)
 
 Troca do mapa do Google (My Maps) na página do Teia e do texto do botão ("Mapa das unidades"). O endereço tinha vindo com `%22` no fim (aspa copiada do código `<iframe>`) e o site não gerava: foi removido.
 
@@ -44,9 +49,7 @@ Troca do mapa do Google (My Maps) na página do Teia e do texto do botão ("Mapa
 |---|---|---|
 | `sites/teia/src/content/paginas/teia.md` | 37, 44 | Texto do botão e endereço do mapa |
 
-## Commit pendente — "Também pode interessar" com as 3 últimas notícias (30/11/2026)
-
-**Mensagem sugerida:** "Também pode interessar: 3 notícias mais recentes"
+## acb49d4 — "Também pode interessar" com as 3 últimas notícias (30/11/2026)
 
 Antes, a seção priorizava notícias da mesma categoria. Agora mostra as 3 mais recentes, de qualquer categoria, sem a notícia que está aberta.
 
@@ -54,6 +57,17 @@ Antes, a seção priorizava notícias da mesma categoria. Agora mostra as 3 mais
 |---|---|---|
 | `sites/home/src/pages/comunicacao/noticias/[slug].astro` | 19–21 | Regra das 3 mais recentes |
 | `docs/DECISOES_HOME.md` · `base-de-conhecimento/05-cards-e-listas.md` | 73 · 86 | Documentação |
+
+## 8a9de16 — Deploy volta a apagar pastas no servidor (30/11/2026)
+
+No mesmo commit: textos das dúvidas do Vai Tec e ajustes na 404 da Home (mudanças do usuário).
+
+Os deploys de b323ba7 e 2ce66d2 falharam no envio para a KingHost (os testes passaram). A ferramenta de envio não conseguia apagar no servidor as pastas que saíram do site (categoria "Editais e chamadas" e notícias de teste), por usar um caminho errado (`/homolog/…` em vez de `/www/homolog/…`). Agora o deploy descobre o caminho completo da pasta e o usa no envio.
+
+| Arquivo | Linhas | O quê |
+|---|---|---|
+| `.github/workflows/testes.yml` | 244, 273–292, 308–310, 335, 354 | Descobre e confere o caminho completo; usa nas 3 tentativas de envio |
+| `docs/DEPLOY.md` | 44 | Problema conhecido: erro 550 ao apagar pastas |
 
 ## 2ce66d2 — Destaques só com o Vai Tec; botão da Praça retirado (30/11/2026)
 

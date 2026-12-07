@@ -49,7 +49,8 @@ Cada guia diz o nível de risco da tarefa. O nível também define **quais teste
 | Mudar um texto, link ou foto da **Home** (ADE SAMPA) | 🟢 | [01 — Mapa da Home](base-de-conhecimento/01-mapa-home.md) |
 | Mudar um texto, link ou foto do **Sampa Tech** | 🟢 | [02 — Mapa do Sampa Tech](base-de-conhecimento/02-mapa-sampa-tech.md) |
 | Mudar um texto, link ou foto do **Teia** | 🟢 | [03 — Mapa do Teia](base-de-conhecimento/03-mapa-teia.md) |
-| Mudar o layout ou o visual de uma página | 🟡 | O mapa do site (01, 02 ou 03), nas colunas 🧱 e 🎨 |
+| Mudar um texto, link ou foto do **Sampa Empreende** | 🟢 | [12 — Mapa do Sampa Empreende](base-de-conhecimento/12-mapa-sampa-empreende.md) |
+| Mudar o layout ou o visual de uma página | 🟡 | O mapa do site (01, 02, 03 ou 12), nas colunas 🧱 e 🎨 |
 | Mudar o cabeçalho, o menu, o rodapé, as cores gerais ou a fonte | 🔴 | [04 — Partes compartilhadas](base-de-conhecimento/04-mapa-compartilhado.md) |
 
 ### Criar coisas novas

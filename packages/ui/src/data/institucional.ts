@@ -239,15 +239,16 @@ export const MENU_PROJETOS: MenuProjetos = congelar({
     {
       cor: 'empreende',
       nome: 'Sampa Empreende',
-      link: '', // TODO-LINK: página do Sampa Empreende
+      link: pagina('empreende'),
+      // Âncoras das seções do site Sampa Empreende (sites/empreende/src/pages/index.astro).
       links: [
-        link('Atendimento ao empreendedor'),
-        link('Orientação empresarial'),
-        link('Curso fábrica de negócios'),
-        link('Curso de gestão de negócios'),
-        link('Linhas de crédito'),
-        link('Consultoria em gestão financeira'),
-        link('Educação financeira'),
+        link('Atendimento ao empreendedor', pagina('empreende', '#atendimento')),
+        link('Orientação empresarial', pagina('empreende', '#orientacao')),
+        link('Curso fábrica de negócios', pagina('empreende', '#curso-fabrica')),
+        link('Curso de gestão de negócios', pagina('empreende', '#curso-gestao')),
+        link('Linhas de crédito', pagina('empreende', '#credito')),
+        link('Consultoria em gestão financeira', pagina('empreende', '#consultoria')),
+        link('Educação financeira', pagina('empreende', '#educacao-financeira')),
       ],
     },
     {
@@ -352,13 +353,14 @@ export const RODAPE: Rodape = congelar({
       titulo: 'Sampa Empreende',
       cor: 'empreende',
       links: [
-        link('Atendimento ao empreendedor'), // No Figma está "Atendimenro" (erro de digitação, corrigido a pedido em 23/11/2026).
-        link('Orientação empresarial'),
-        link('Curso fábrica de negócios'),
-        link('Curso de gestão de negócios'),
-        link('Linhas de crédito'),
-        link('Consultoria em gestão financeira'),
-        link('Educação financeira'),
+        // No Figma está "Atendimenro" (erro de digitação, corrigido a pedido em 23/11/2026).
+        link('Atendimento ao empreendedor', pagina('empreende', '#atendimento')),
+        link('Orientação empresarial', pagina('empreende', '#orientacao')),
+        link('Curso fábrica de negócios', pagina('empreende', '#curso-fabrica')),
+        link('Curso de gestão de negócios', pagina('empreende', '#curso-gestao')),
+        link('Linhas de crédito', pagina('empreende', '#credito')),
+        link('Consultoria em gestão financeira', pagina('empreende', '#consultoria')),
+        link('Educação financeira', pagina('empreende', '#educacao-financeira')),
       ],
     },
     { titulo: 'Sampa Tech', cor: 'tech', links: [link('Aceleração Vai Tec', pagina('tech', 'vaitec/'))] },

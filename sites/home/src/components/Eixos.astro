@@ -31,7 +31,7 @@ const { titulo, texto, fundo = 'clara' } = Astro.props;
 // Quando os sites dos programas existirem, troque '' por resolverDestino(pagina('<site>'), ambiente).
 const ambiente = ambienteAtual();
 const VISUAL = {
-  empreende: { img: empreende, logo: logoEmpreende, largura: 96, link: '' }, // TODO-LINK: site Sampa Empreende
+  empreende: { img: empreende, logo: logoEmpreende, largura: 96, link: resolverDestino(pagina('empreende'), ambiente) },
   tech: { img: tech, logo: logoTech, largura: 77, link: resolverDestino(pagina('tech'), ambiente) },
   games: { img: games, logo: logoGames, largura: 75, link: '' }, // TODO-LINK
   verde: { img: verde, logo: logoVerde, largura: 76, link: '' }, // TODO-LINK

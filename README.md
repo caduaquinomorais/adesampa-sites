@@ -12,6 +12,7 @@ Os sites da ADE SAMPA (Agência São Paulo de Desenvolvimento) num repositório 
 |---|---|---|---|
 | Home (ADE SAMPA) | `sites/home/` | https://oranilom.com.br/homolog/ | Início, Sobre, Comunicação, Notícias, Publicações, Produtos digitais, Parcerias governamentais |
 | Sampa Tech | `sites/tech/` | https://oranilom.com.br/homolog/sampa-tech/ | Sampa Tech, Aceleração Vai Tec |
+| Sampa Empreende | `sites/empreende/` | https://oranilom.com.br/homolog/sampa-empreende/ | Sampa Empreende (página única) |
 | Teia | `sites/teia/` | https://oranilom.com.br/homolog/teia/ | Teia (página única) |
 | Exemplo | `sites/exemplo/` | — (nunca é publicado) | Só cabeçalho e rodapé, usado nos testes |
 
@@ -31,7 +32,7 @@ npm ci                       # instala as dependências exatas do package-lock.j
 npm run dev -w sites/home    # abre o site Home em modo de desenvolvimento
 ```
 
-Abra o endereço que aparecer no terminal (ex.: `http://localhost:4321/homolog/`). Ao salvar um arquivo, a página atualiza sozinha. Troque `home` por `tech` ou `teia` para os outros sites.
+Abra o endereço que aparecer no terminal (ex.: `http://localhost:4321/homolog/`). Ao salvar um arquivo, a página atualiza sozinha. Troque `home` por `tech`, `empreende` ou `teia` para os outros sites.
 
 ### Comandos
 
@@ -67,7 +68,7 @@ adesampa-sites/
 │   │       ├── assets/           fotos, ícones e logos
 │   │       ├── styles/site.css   estilos das páginas deste site
 │   │       └── lib/              funções de apoio
-│   ├── tech/  teia/  exemplo/
+│   ├── tech/  empreende/  teia/  exemplo/
 ├── packages/ui/            o que é IGUAL em todos os sites
 │   ├── src/data/institucional.ts   textos e links do cabeçalho, menu e rodapé + mapa dos sites
 │   ├── src/components/             Header, Footer, Submenu, SkipLink
@@ -86,7 +87,7 @@ adesampa-sites/
 **Para mudar coisas**
 - [ONDE_MUDAR.md](docs/ONDE_MUDAR.md): tabela rápida de "quero mudar X → arquivo Y".
 - [RECEITAS.md](docs/RECEITAS.md): passo a passo com código (nova página, nova seção, novo campo, ícone, item de menu, script…).
-- [CONTEUDO_HOME.md](docs/CONTEUDO_HOME.md), [CONTEUDO_TECH.md](docs/CONTEUDO_TECH.md) e [CONTEUDO_TEIA.md](docs/CONTEUDO_TEIA.md): como editar os textos de cada site (notícias, revistas, dúvidas…).
+- [CONTEUDO_HOME.md](docs/CONTEUDO_HOME.md), [CONTEUDO_TECH.md](docs/CONTEUDO_TECH.md), [CONTEUDO_EMPREENDE.md](docs/CONTEUDO_EMPREENDE.md) e [CONTEUDO_TEIA.md](docs/CONTEUDO_TEIA.md): como editar os textos de cada site (notícias, revistas, dúvidas…).
 - [HEADER_FOOTER.md](docs/HEADER_FOOTER.md): cabeçalho, Menu de projetos, submenu e rodapé.
 - [NOVO_SITE.md](docs/NOVO_SITE.md): como criar um site novo (ex.: Sampa Games).
 
@@ -97,7 +98,7 @@ adesampa-sites/
 - [FIGMA.md](docs/FIGMA.md): como transformar o Figma em código (medidas, exportação, limites de uso).
 
 **Decisões (por que algo está diferente do Figma)**
-- [DECISOES_HOME.md](docs/DECISOES_HOME.md), [DECISOES_TECH.md](docs/DECISOES_TECH.md) e [DECISOES_TEIA.md](docs/DECISOES_TEIA.md). Cada uma termina com a lista de **pendências** (textos e links que faltam).
+- [DECISOES_HOME.md](docs/DECISOES_HOME.md), [DECISOES_TECH.md](docs/DECISOES_TECH.md), [DECISOES_EMPREENDE.md](docs/DECISOES_EMPREENDE.md) e [DECISOES_TEIA.md](docs/DECISOES_TEIA.md). Cada uma termina com a lista de **pendências** (textos e links que faltam).
 
 ## Regras de ouro
 

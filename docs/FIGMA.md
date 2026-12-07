@@ -21,6 +21,7 @@ Como transformar uma tela do Figma em página, e como lidar com os limites de us
 | Menu de projetos | `656:19254` | `packages/ui/src/components/Header.astro` |
 | Sampa Tech | `468:12857` | `sites/tech/src/pages/index.astro` |
 | Aceleração Vai Tec | `64:2150` | `sites/tech/src/pages/vaitec/` |
+| Sampa Empreende | `412:24382` | `sites/empreende/src/pages/index.astro` (teste: `tests/visual/figma-empreende.json`) |
 | Teia | `212:2903` | `sites/teia/src/pages/index.astro` |
 | Parcerias governamentais | `966:21749` | `sites/home/src/pages/parcerias-governamentais/` |
 

@@ -174,7 +174,7 @@ Figma: frame "Menu Comunicação" (1117:22696), 195 px de largura. Fica no cabe�
 
 ## H-15 — Menu de projetos: itens sem link ficam ocultos (24/11/2026)
 
-- Só Sampa Empreende e Sampa Tech estão em uso. Os itens dos demais programas ainda não têm página.
+- Só Sampa Empreende e Sampa Tech estão em uso. Os itens dos demais programas ainda não têm página. Desde 07/12/2026 o Empreende aponta para o site `sites/empreende` (logo, 7 itens com âncoras e card do eixo; DECISOES_EMPREENDE E-04).
 - Regra: nos **eixos** do Menu de projetos, item com destino vazio não é exibido. Se nenhum item do programa tem destino, fica só o logo.
 - Os textos continuam em `institucional.ts` (`MENU_PROJETOS`): basta preencher o destino para o item voltar.
 - Onde: `Header.astro`, lista `mega__links` dos eixos (`.some(...) &&` + `.filter((l) => l.link)`).

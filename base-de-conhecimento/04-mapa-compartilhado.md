@@ -62,16 +62,16 @@ Para páginas do próprio projeto, use sempre `pagina('nome-do-site', 'caminho/'
 | O **logo** do programa | Aparece sempre, mas só clica quando tiver link |
 | "Espaços e plataformas", menu principal, menu Comunicação e rodapé | Aparece, mas não clica |
 
-**Exemplo:** hoje os itens do Sampa Empreende estão escritos assim e, por isso, não aparecem:
+**Exemplo:** hoje os itens do Sampa Games estão escritos assim e, por isso, não aparecem:
 
 ```ts
-link('Linhas de crédito'),
+link('Aceleração de estúdios'),
 ```
 
-Quando a página existir, preencha o destino e o item aparece sozinho:
+Quando a página existir, preencha o destino e o item aparece sozinho. Foi o que aconteceu com o Sampa Empreende em 07/12/2026, cujos itens apontam para as seções do site dele:
 
 ```ts
-link('Linhas de crédito', 'https://www.exemplo.sp.gov.br/credito'),
+link('Linhas de crédito', pagina('empreende', '#credito')),
 ```
 
 Ou seja: **não apague** os itens que ainda não têm página. Deixe o texto escrito e só acrescente o link quando ele existir. Tudo isso fica em [institucional.ts](../packages/ui/src/data/institucional.ts), no bloco `MENU_PROJETOS`.

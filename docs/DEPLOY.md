@@ -27,6 +27,7 @@ Configuração no GitHub: os segredos `FTP_USERNAME` e `FTP_PASSWORD`, e as vari
 |---|---|---|---|
 | `home` | `homolog/` | `home` | oranilom.com.br/homolog/ |
 | `tech` | `homolog/sampa-tech/` | `tech` | oranilom.com.br/homolog/sampa-tech/ |
+| `empreende` | `homolog/sampa-empreende/` | `empreende` | oranilom.com.br/homolog/sampa-empreende/ |
 | `teia` | `homolog/teia/` | `teia` | oranilom.com.br/homolog/teia/ |
 
 O Teia antigo (`www/teia/`, projeto teia-teste) e o Sampa Tech antigo (`www/sampa-tech/`) ficam **fora** deste projeto: nunca mexa nessas pastas.
