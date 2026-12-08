@@ -220,6 +220,19 @@ Figma: frame "Parcerias Governamentais" (966:21749), lido inteiro pela API (estr
 - **Descrições das fotos (alt):** escritas por nós a partir das imagens.
 - **Teste:** comparação com o Figma (`tests/visual/figma-home.json`, página "parcerias"); todas as alturas iguais ao Figma.
 
+## H-20 — Páginas de texto de Transparência (08/12/2026)
+
+Figma: "Exemplo de página de transparência (2)" (689:61904), lido pelo conector do Figma (a API REST estava no limite). O usuário pediu uma cópia editável para montar outra página.
+- **Endereço:** segue a trilha do Figma: `/transparencia/acesso-a-informacao/<nome>/`. Exemplo criado: `programa-de-integridade`, com o texto do Figma.
+- **Estrutura:** como as notícias, um modelo (`pages/transparencia/acesso-a-informacao/[slug].astro`) e um `.md` por página (`content/transparencia/`). Coleção `transparencia` em `content.config.ts`.
+- **Visual:** reaproveita o topo (`.hero--royal`, #042F80) e a coluna da Notícia (`.artigo`); acrescenta `.documento__texto` para `##` (26px azul), `###` (negrito colado ao parágrafo), listas i./ii. (`1.`) e • (`-`), e links em negrito.
+- **Data:** "05 de maio de 2026 — 09:05" (`data` + `hora` opcional); função `formatarDataExtenso` em `lib/conteudo.ts`.
+- **Trilha:** "Transparência" e "Acesso à informação" ainda não têm página: aparecem sem clique (novo `pendente` no `Breadcrumb.astro`). O último item é o título da página (no Figma estava repetido "Acesso à informação").
+- **Provisória:** `provisoria: true` deixa a página fora do Google (`semIndexacao`).
+- **Diferenças do Figma:** links abrem na mesma aba (como nas notícias); o item ativo do menu é "Transparência" (no Figma estava "Comunicação").
+- **Botões (08/12):** campo opcional `botoes` (texto + link) no `.md`, desenhados com o `Botao.astro` padrão, lado a lado com quebra (`.documento__botoes`, 16px), no fim do texto. Primeiro uso: `institucional.md` (10 botões, links pendentes).
+- **Pendente:** P-H10.
+
 ## Pendências de conteúdo (confirmar com a ADE SAMPA)
 
 | # | Onde | Pendência |
@@ -229,6 +242,7 @@ Figma: frame "Parcerias Governamentais" (966:21749), lido inteiro pela API (estr
 | P-H3 | Início ("13 anos") × Sobre ("Há 14 anos") | Os números divergem no Figma. |
 | P-H4 | Links pendentes | Programas, Transparência, redes sociais, links legais, sites dos 5 programas, produtos digitais, botões dos destaques, "Ver programação completa", manuais (PDF) e PDFs das revistas e cartilhas. |
 | P-H5 | Revistas 1ª a 3ª edição | Os textos alternativos das capas são genéricos. Faltam os temas de cada edição. |
+| P-H10 | Transparência (H-20) | Link final, conteúdo e se o design muda; criar as páginas "Transparência" e "Acesso à informação" para a trilha ganhar clique. |
 | ~~P-H9~~ | Parcerias governamentais (H-19) | ✅ Resolvida em 8c2ab02 (e-mail e link do Espaço Motoboy preenchidos). |
 | P-H8 | Mapa do Teia (H-16) | Citar o Google Maps na política de privacidade (o mapa carrega sem clique) e passar o mapa do My Maps para uma conta institucional (hoje mostra o nome e a foto de uma conta pessoal). |
 | P-H7 | Produtos digitais | Endereços das 3 plataformas (botões "Conheça a plataforma" e cards "Acesse a plataforma" da Início). |

@@ -11,7 +11,23 @@ O que foi feito em cada commit, do mais recente para o mais antigo, com os arqui
 
 ---
 
-## Commit pendente — Sampa Empreende ligado ao menu, documentado e com teste do Figma (07/12/2026)
+## Commit pendente — Páginas de Transparência (Acesso à informação) (08/12/2026)
+
+**Mensagem sugerida:** "Transparência: modelo de página de texto em Acesso à informação, com o exemplo do Figma"
+
+Cópia editável do Figma "Exemplo de página de transparência (2)" no site Home, em `/transparencia/acesso-a-informacao/programa-de-integridade/` (provisória, fora do Google). Um modelo serve todas as páginas desse tipo; cada página é um `.md` em `content/transparencia/`, e o nome do arquivo vira o link. Decisão H-20, pendência P-H10. Depois, campo `botoes` (botões padrão do site no fim do texto), usado em `institucional.md`.
+
+| Arquivo | Linhas | O quê |
+|---|---|---|
+| `sites/home/src/pages/transparencia/acesso-a-informacao/[slug].astro` | arquivo novo | Modelo da página (topo azul, data, texto) |
+| `sites/home/src/content/transparencia/institucional.md` | arquivo novo | Página Institucional (exemplo do Figma renomeado), com 10 botões |
+| `sites/home/src/content.config.ts` | 12, 49–71, 275 | Coleção `transparencia` (com o campo `botoes`) |
+| `sites/home/src/lib/conteudo.ts` | 34–40 | `formatarDataExtenso` ("05 de maio de 2026") |
+| `sites/home/src/components/Breadcrumb.astro` | 2–5, 7, 14–18 | Item da trilha `pendente` (sem clique) |
+| `sites/home/src/styles/site.css` | 451–461, 560 | Bloco "Transparência" (`.documento`) e espaço da trilha no celular |
+| `base-de-conhecimento/01-mapa-home.md` · `docs/CONTEUDO_HOME.md` · `docs/DECISOES_HOME.md` | 31, 122, 127–146 · 22 · 223–235, 245 | Onde mexer, H-20 e P-H10 |
+
+## ad959dd — Sampa Empreende ligado ao menu, documentado e com teste do Figma (07/12/2026)
 
 **Mensagem sugerida:** "Sampa Empreende: links no menu, rodapé e eixos, documentação e teste do Figma"
 

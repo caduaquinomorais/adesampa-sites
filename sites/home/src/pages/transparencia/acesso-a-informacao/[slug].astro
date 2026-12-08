@@ -1,0 +1,64 @@
+---
+/*
+ * Modelo das páginas de texto de Transparência > Acesso à informação.
+ * Figma: frame "Exemplo de página de transparência (2)" (689:61904).
+ * Conteúdo: src/content/transparencia/<nome>.md — cada arquivo vira uma página em
+ * /transparencia/acesso-a-informacao/<nome>/. Estilos: bloco "Transparência" em src/styles/site.css.
+ */
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '@adesampa/ui/BaseLayout.astro';
+import { caminho } from '@adesampa/ui/caminhos';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import Botao from '../../../components/Botao.astro';
+import { dataIso, formatarDataExtenso } from '../../../lib/conteudo';
+import '../../../styles/site.css';
+
+export const getStaticPaths = (async () => {
+  const paginas = await getCollection('transparencia', (p) => !p.data.rascunho);
+  return paginas.map((pagina) => ({ params: { slug: pagina.id }, props: { pagina } }));
+}) satisfies GetStaticPaths;
+
+interface Props { pagina: CollectionEntry<'transparencia'> }
+const { pagina } = Astro.props;
+const d = pagina.data;
+const { Content } = await render(pagina);
+
+// TODO-LINK: "Transparência" e "Acesso à informação" ainda não existem. Quando existirem,
+// troque `pendente: true` por `href: caminho('transparencia/')` e `href: caminho('transparencia/acesso-a-informacao/')`.
+const trilha = [
+  { rotulo: 'Início', href: caminho() },
+  { rotulo: 'Transparência', pendente: true },
+  { rotulo: 'Acesso à informação', pendente: true },
+  { rotulo: d.titulo },
+];
+const dataTexto = formatarDataExtenso(d.data) + (d.hora ? ` — ${d.hora}` : '');
+---
+<BaseLayout titulo={d.titulo} descricao={d.descricao} ativo="transparencia" semIndexacao={d.provisoria}>
+    <section class="hero hero--royal" aria-labelledby="titulo-pagina">
+        <div class="container hero__inner">
+            <Breadcrumb itens={trilha} />
+            <div class="hero__conteudo">
+                <h1 id="titulo-pagina" class="h-display">{d.titulo}</h1>
+            </div>
+        </div>
+    </section>
+    <article class="secao artigo documento" aria-labelledby="titulo-pagina">
+        <div class="container">
+            <div class="artigo__coluna">
+                <header class="artigo__cabecalho">
+                    <div class="artigo__meta">
+                        <time datetime={dataIso(d.data)}>{dataTexto}</time>
+                    </div>
+                    <hr class="divisor artigo__divisor">
+                </header>
+                <div class="artigo__texto documento__texto"><Content /></div>
+                {d.botoes.length > 0 && (
+                    <div class="documento__botoes">
+                        {d.botoes.map((b) => <Botao texto={b.texto} link={b.link} />)}
+                    </div>
+                )}
+            </div>
+        </div>
+    </article>
+</BaseLayout>

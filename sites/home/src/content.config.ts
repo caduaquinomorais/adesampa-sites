@@ -9,6 +9,7 @@
  *   destaques.yaml        → cards de "Destaques e oportunidades" do Início
  *   eixos.yaml            → texto dos cards dos 5 eixos (versão de hover; Início e Sobre)
  *   publicacoes.yaml      → revistas ADE SAMPA News e cartilhas
+ *   transparencia/*.md    → páginas de texto de Transparência > Acesso à informação (o nome do arquivo vira o endereço)
  *
  * Como editar: docs/CONTEUDO_HOME.md. O build falha com uma mensagem clara se faltar um campo.
  */
@@ -43,6 +44,29 @@ const noticias = defineCollection({
       message: 'Notícia com imagem precisa de imagemAlt (descrição da imagem para acessibilidade).',
       path: ['imagemAlt'],
     }),
+});
+
+/**
+ * Páginas de texto de Transparência > Acesso à informação (Figma 689:61904).
+ * Endereço: transparencia/acesso-a-informacao/<nome-do-arquivo>/. Modelo: pages/transparencia/acesso-a-informacao/[slug].astro.
+ */
+const transparencia = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/transparencia' }),
+  schema: z.object({
+    titulo: z.string(),
+    /** Texto para o Google e redes sociais. */
+    descricao: z.string(),
+    /** Data da atualização (AAAA-MM-DD). */
+    data: z.coerce.date(),
+    /** Hora da atualização ("09:05"), opcional. */
+    hora: z.string().regex(/^\d{2}:\d{2}$/, 'hora: use o formato 09:05').optional(),
+    /** true = provisória: fora do Google. */
+    provisoria: z.boolean().default(false),
+    /** true = não publica (rascunho). */
+    rascunho: z.boolean().default(false),
+    /** Botões no fim do texto (opcional). Cada um: texto + link. */
+    botoes: z.array(botao).default([]),
+  }),
 });
 
 const categorias = defineCollection({
@@ -248,4 +272,4 @@ const parceriasGovernamentais = defineCollection({
   }),
 });
 
-export const collections = { eixos, noticias, categorias, destaques, publicacoes, inicio, sobre, comunicacao, paginaPublicacoes, produtosDigitais, parceriasGovernamentais };
+export const collections = { eixos, noticias, transparencia, categorias, destaques, publicacoes, inicio, sobre, comunicacao, paginaPublicacoes, produtosDigitais, parceriasGovernamentais };

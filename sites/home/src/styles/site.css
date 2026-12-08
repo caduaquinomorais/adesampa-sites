@@ -448,6 +448,17 @@
 .artigo__texto > * { margin: 0; }
 .artigo__texto > * + * { margin-top: 25px; }
 .artigo__texto a { color: var(--azul-600); }
+/* Transparência — páginas de texto (Figma 689:61904). Usa .artigo (Notícia) e acrescenta:
+   ## = título azul (26px), ### = subtítulo em negrito colado ao parágrafo, "1." = lista i., ii., iii., "-" = lista •. */
+.documento__texto a { font-weight: 700; }
+.documento__texto h2 { font-size: var(--fs-h4); font-weight: 600; line-height: 1.2; color: var(--azul-800); }
+.documento__texto h3 { font-size: inherit; font-weight: 700; line-height: inherit; }
+.documento__texto h3 + * { margin-top: 0; }
+.documento__texto ol { list-style: lower-roman; padding-left: 2.6em; }
+.documento__texto ul { list-style: none; padding-left: 0; }
+.documento__texto ul li::before { content: "• "; }
+.documento__botoes { display: flex; flex-wrap: wrap; gap: 16px; }
+.documento__botoes .botao { line-height: 1.2; }
 .relacionadas .container { display: flex; flex-direction: column; gap: 32px; }
 
 /* Publicações */
@@ -546,6 +557,7 @@ a.card-publicacao:hover .card-publicacao__titulo { text-decoration: underline; }
     .breadcrumb li:first-child a { margin-left: -8px; }
     .breadcrumb li + li::before { padding-inline: 0; }
     .breadcrumb [aria-current] { padding-left: 8px; }
+    .breadcrumb [data-link-pendente] { padding-inline: 8px; }
     /* As quebras de linha do Figma (desenhadas para 1440 px) não valem em telas menores. */
     .h-display.quebras, .cabecalho-centro .quebras, .numeros__texto.quebras, .card-destaque .quebras, .hero__texto.quebras { white-space: normal; }
     .card-email a { display: inline-flex; align-items: center; min-height: 44px; }

@@ -31,6 +31,13 @@ export function formatarData(d: Date): string {
   return `${d.getUTCDate()} ${MESES[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }
 
+const MESES_EXTENSO = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+
+/** 2026-05-05 → "05 de maio de 2026" (páginas de Transparência, como no Figma). */
+export function formatarDataExtenso(d: Date): string {
+  return `${String(d.getUTCDate()).padStart(2, '0')} de ${MESES_EXTENSO[d.getUTCMonth()]} de ${d.getUTCFullYear()}`;
+}
+
 /** 2026-07-29 → "2026-07-29" (atributo datetime). */
 export const dataIso = (d: Date): string => d.toISOString().slice(0, 10);
 

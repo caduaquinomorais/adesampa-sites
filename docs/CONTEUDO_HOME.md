@@ -19,6 +19,7 @@ O build confere cada arquivo. Se faltar um campo obrigatório ou um valor estive
 | Revistas ADE SAMPA News e cartilhas | `publicacoes.yaml` |
 | Categorias das notícias (os filtros) | `categorias.yaml` |
 | Notícias | `noticias/` (um arquivo por notícia) |
+| Páginas de Transparência > Acesso à informação | `transparencia/` (um arquivo por página; o nome do arquivo vira o link; formatação explicada no topo do exemplo e em base-de-conhecimento/01-mapa-home.md) |
 | Fotos do carrossel "Parcerias governamentais" (foto, título sobre a foto e descrição) | `paginas/inicio.md`, lista `parcerias.itens` (fotos em `src/assets/fotos/`) |
 
 O cabeçalho e o rodapé **não** ficam aqui: eles são iguais em todos os sites e ficam em `packages/ui/src/data/institucional.ts` (ver [HEADER_FOOTER.md](HEADER_FOOTER.md)).
