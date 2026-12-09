@@ -2,9 +2,9 @@
 # Página de Transparência > Acesso à informação. Figma: "Exemplo de página de transparência (2)" (689:61904).
 # O NOME DESTE ARQUIVO vira o link: programa-de-integridade.md → /transparencia/acesso-a-informacao/programa-de-integridade/
 # Para criar outra página igual: copie este arquivo, troque o nome e os textos.
-titulo: 'Competências e atribuições definidas por LEI'
+titulo: 'Organograma e estrutura administrativa'
 # Texto curto para o Google e para o compartilhamento em redes (até ~160 caracteres).
-descricao: 'Programa de Integridade e Boas Práticas (PIBP) 2025-2028: níveis de maturidade, eixos, canais de consulta e de denúncia.'
+descricao: 'Organograma e estrutura administrativa'
 # Data e hora da atualização (aparecem em azul acima do texto).
 data: 2026-12-08
 hora: '09:05'
