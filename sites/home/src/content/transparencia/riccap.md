@@ -25,7 +25,7 @@ botoes:
     link: 'http://legislacao.prefeitura.sp.gov.br/leis/decreto-55462-de-29-de-agosto-de-2014'
 ---
 
-# Regulamento interno para licitações, alienações e contratos
+## Regulamento interno para licitações, alienações e contratos
 
 **RILAC** – Versão original, vigente até 03/08/2022 – [Clique Aqui](https://adesampa.com.br/wp-content/uploads/2021/11/RILAC-ADE-SAMPA.pdf)
 

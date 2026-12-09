@@ -12,8 +12,6 @@ hora: '09:05'
 provisoria: false
 ---
 
-# Normas Internas
-
 Normativas Internas (todas) – Anteriores a 20/05/2025 – [Clique Aqui](https://drive.google.com/file/d/11TucvsRa8YFuOGI_ARgtzTTlAyXLWn9W/view?usp=sharing)
 
 Normativas Internas (nº 01, 03, 04 e 05) – A partir de 20/05/2025 – [Clique Aqui](https://drive.google.com/file/d/1-s4TGltoeyJ6__nJIwBOHbjeBM1Ax0Lm/view?usp=sharing)

@@ -15,7 +15,7 @@ provisoria: false
 
 ![Organograma da ADE SAMPA: Presidência, três Diretorias, Gerências e Assessorias](../../assets/transparencia/organograma.png)
 
-# Quem é quem
+## Quem é quem
 
 ## Diretor-Presidente
 Renan Marino Vieira
