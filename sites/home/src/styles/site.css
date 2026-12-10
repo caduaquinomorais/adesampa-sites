@@ -459,6 +459,11 @@
 .documento__texto ul li::before { content: "• "; }
 .documento__botoes { display: flex; flex-wrap: wrap; gap: 16px; }
 .documento__botoes .botao { line-height: 1.2; }
+/* Grade de cards (Participação social) */
+.grade-cards__lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.card-link { display: flex; flex-direction: column; gap: 16px; padding: 24px; text-align: center; background: var(--azul-50); border: 1px solid var(--azul-200); border-radius: 16px; }
+.card-link__titulo { font-size: var(--fs-h4); font-weight: 600; line-height: 1.2; color: var(--azul-800); margin: 0; }
+.card-link__texto { flex: 1; font-size: var(--fs-body2); line-height: 1.25; color: var(--azul-800); margin: 0; }
 .relacionadas .container { display: flex; flex-direction: column; gap: 32px; }
 
 /* Publicações */
