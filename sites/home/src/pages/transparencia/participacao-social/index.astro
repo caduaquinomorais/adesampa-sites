@@ -1,46 +1,36 @@
 ---
+/*
+ * Transparência > Participação social. Textos: src/content/transparencia/participacao-social.md.
+ * Estilos: bloco "Grade de cards (Participação social)" em src/styles/site.css.
+ */
+import { getEntry } from 'astro:content';
 import BaseLayout from '@adesampa/ui/BaseLayout.astro';
 import { caminho } from '@adesampa/ui/caminhos';
-import Breadcrumb from '../../../components/Breadcrumb.astro';
+import Hero from '../../../components/Hero.astro';
 import Botao from '../../../components/Botao.astro';
 import '../../../styles/site.css';
 
-const titulo = 'Participação Social';
-const descricao = 'Canais e iniciativas de diálogo entre da ADE SAMPA com a sociedade';
-const etiqueta = 'Transparência';
-const texto = 'Texto de introdução da página';
+const entrada = await getEntry('participacaoSocial', 'participacao-social');
+if (!entrada) throw new Error('Falta src/content/transparencia/participacao-social.md');
+const p = entrada.data;
 
-const cards = [
-    {titulo: 'Card 1', texto:'Descrição do card.', link:''},
-];
-
+// TODO-LINK: quando "Transparência" existir, troque `pendente: true` por `href: caminho('transparencia/')`.
 const trilha = [
-    {rotulo: 'Início', href: caminho()},
-    {rotulo: 'Transparência', href: '#'},
-    {rotulo: titulo},
+  { rotulo: 'Início', href: caminho() },
+  { rotulo: 'Transparência', pendente: true },
+  { rotulo: p.hero.titulo },
 ];
 ---
-
-<BaseLayout titulo={titulo} descricao={descricao} ativo="transparencia">
-    <section class="hero" aria-labelledby="titulo-pagina">
-        <div class="container hero-inner">
-            <Breadcrumb itens={trilha}/>
-            <div class="hero_conteudo">
-                <span class="etiqueta etiqueta--solidada">{etiqueta}</span>
-                <h1 id="titulo-pagina" class="h-display">{titulo}</h1>
-                <p class="hero__texto">{texto}</p>
-            </div>
-        </div>
-    </section>
-
-    <section class=" secao grade-cards" aria-labelledby="titulo-pagina">
+<BaseLayout titulo={p.titulo} descricao={p.descricao} ativo="transparencia">
+    <Hero trilha={trilha} titulo={p.hero.titulo} texto={p.hero.texto} />
+    <section class="secao" aria-label="Canais de participação">
         <div class="container">
-            <ul class="grade-cards__lista">
-                {cards.map((c) => (
+            <ul class="grade-cards">
+                {p.cards.map((c) => (
                     <li class="card-link">
-                      <h2 class="card-link__titulo">{c.titulo}</h2>
-                      <p class="card-link__texto">{c.texto}</p>
-                      <Botao texto="Acesse a página" link={c.link} largo rotuloAcessivel={c.titulo} />
+                        <h2 class="h-card">{c.titulo}</h2>
+                        <p class="texto-2 card-link__texto">{c.texto}</p>
+                        <Botao texto={c.botao.texto} link={c.botao.link} largo rotuloAcessivel={c.titulo} />
                     </li>
                 ))}
             </ul>

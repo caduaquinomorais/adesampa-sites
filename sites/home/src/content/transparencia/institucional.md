@@ -4,7 +4,7 @@
 # Para criar outra página igual: copie este arquivo, troque o nome e os textos.
 titulo: 'Institucional'
 # Texto curto para o Google e para o compartilhamento em redes (até ~160 caracteres).
-descricao: 'Programa de Integridade e Boas Práticas (PIBP) 2025-2028: níveis de maturidade, eixos, canais de consulta e de denúncia.'
+descricao: 'Dados institucionais da ADE SAMPA: competências, estrutura administrativa, servidores, normas internas, estatuto, contrato de gestão e cargos e salários.'
 # Data e hora da atualização (aparecem em azul acima do texto).
 data: 2026-12-08
 hora: '09:05'

@@ -460,10 +460,9 @@
 .documento__botoes { display: flex; flex-wrap: wrap; gap: 16px; }
 .documento__botoes .botao { line-height: 1.2; }
 /* Grade de cards (Participação social) */
-.grade-cards__lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
-.card-link { display: flex; flex-direction: column; gap: 16px; padding: 24px; text-align: center; background: var(--azul-50); border: 1px solid var(--azul-200); border-radius: 16px; }
-.card-link__titulo { font-size: var(--fs-h4); font-weight: 600; line-height: 1.2; color: var(--azul-800); margin: 0; }
-.card-link__texto { flex: 1; font-size: var(--fs-body2); line-height: 1.25; color: var(--azul-800); margin: 0; }
+.grade-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.card-link { display: flex; flex-direction: column; gap: 16px; padding: 24px; text-align: center; background: var(--azul-50); border: 1px solid var(--azul-200); border-radius: 16px; color: var(--azul-800); }
+.card-link__texto { flex: 1; margin: 0; }
 .relacionadas .container { display: flex; flex-direction: column; gap: 32px; }
 
 /* Publicações */
@@ -548,6 +547,7 @@ a.card-publicacao:hover .card-publicacao__titulo { text-decoration: underline; }
     .numeros__lista { grid-template-columns: minmax(0, 1fr); }
     .numeros__item { height: auto; padding: 40px 24px; }
     .grade-noticias { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grade-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .grade-2, .pilares__lista { grid-template-columns: minmax(0, 1fr); }
     .redacao .manual__cabecalho, .redacao .card-escuro { width: 100%; }
     .filtros { align-items: flex-start; flex-direction: column; }
@@ -576,6 +576,7 @@ a.card-publicacao:hover .card-publicacao__titulo { text-decoration: underline; }
     .eixos__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .card-destaque { width: min(354px, 82vw); min-height: 0; padding: 24px; }
     .grade-noticias { grid-template-columns: minmax(0, 1fr); }
+    .grade-cards { grid-template-columns: minmax(0, 1fr); }
     .card-publicacao, .card-publicacao img { width: min(354px, 78vw); }
     .card-publicacao img { height: auto; aspect-ratio: 354 / 444; }
     .busca { width: 100%; }

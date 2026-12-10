@@ -28,7 +28,7 @@ Todos ficam em [sites/home/src/content/](../sites/home/src/content/):
 | [publicacoes.yaml](../sites/home/src/content/publicacoes.yaml) | Revistas e cartilhas |
 | [categorias.yaml](../sites/home/src/content/categorias.yaml) | Categorias das notícias (os filtros) |
 | [noticias/](../sites/home/src/content/noticias/) | As notícias: **um arquivo por notícia** |
-| [transparencia/](../sites/home/src/content/transparencia/) | Páginas de texto de Transparência > Acesso à informação: **um arquivo por página** |
+| [transparencia/](../sites/home/src/content/transparencia/) | Páginas de texto de Transparência > Acesso à informação: **um arquivo por página**. Exceção: `participacao-social.md`, que é a página Participação social |
 
 Fotos, ícones e logos ficam em [sites/home/src/assets/](../sites/home/src/assets/): `fotos/`, `icones/`, `eixos/`, `produtos/` e `publicacoes/`.
 
@@ -120,6 +120,7 @@ Fotos, ícones e logos ficam em [sites/home/src/assets/](../sites/home/src/asset
 |---|---|---|
 | **Parcerias governamentais** (banner, faixa azul, projetos Smart Sampa e Espaço Motoboy, card de contato) | [pages/parcerias-governamentais/index.astro](../sites/home/src/pages/parcerias-governamentais/index.astro) | Textos, fotos, botão e e-mail: [parcerias-governamentais.md](../sites/home/src/content/paginas/parcerias-governamentais.md). Projeto novo = mais um item em `projetos` (o lado da foto e o fundo alternam sozinhos). Fotos em `assets/fotos/parcerias/`. Visual: `site.css`, procure `.parceria-` |
 | **Páginas de Transparência > Acesso à informação** (topo azul com trilha e título, data, texto longo) | [pages/transparencia/acesso-a-informacao/[slug].astro](../sites/home/src/pages/transparencia/acesso-a-informacao/[slug].astro) (um modelo para todas) | Ver a seção abaixo. Visual: `site.css`, procure `.documento` (e `.artigo`, que vem da Notícia) |
+| **Transparência > Participação social** (topo azul com trilha, título e texto; grade de cards com botão) | [pages/transparencia/participacao-social/index.astro](../sites/home/src/pages/transparencia/participacao-social/index.astro) | Ver a seção abaixo |
 | **Página de erro 404** | [pages/404.astro](../sites/home/src/pages/404.astro) | Visual: `404` |
 
 ---
@@ -131,7 +132,7 @@ Figma: "Exemplo de página de transparência (2)". Exemplo no ar: `oranilom.com.
 | Quero mudar… | Onde | Risco |
 |---|---|---|
 | 📝 **O texto, o título, a data e a hora** | o `.md` da página em [content/transparencia/](../sites/home/src/content/transparencia/) | 🟢 |
-| 🔗 **O link da página** | o **nome do arquivo** `.md` (ex.: `programa-de-integridade.md` → `.../programa-de-integridade/`) | 🟢 |
+| 🔗 **O link da página** | o **nome do arquivo** `.md` (ex.: `organograma.md` → `.../organograma/`) | 🟢 |
 | 🔗 **A parte `/transparencia/acesso-a-informacao/` do link** | o nome das pastas em [pages/transparencia/acesso-a-informacao/](../sites/home/src/pages/transparencia/acesso-a-informacao/) | 🟡 |
 | ➕ **Criar outra página igual** | copiar o `.md` com outro nome e trocar os textos | 🟢 |
 | 🧱 **A trilha do topo** (Início / Transparência / Acesso à informação) | o `[slug].astro`, lista `trilha` | 🟡 |
@@ -140,7 +141,22 @@ Figma: "Exemplo de página de transparência (2)". Exemplo no ar: `oranilom.com.
 | 🔘 **Visual dos botões** | botão padrão do site ([Botao.astro](../sites/home/src/components/Botao.astro)); espaço entre eles: `.documento__botoes` no `site.css` | 🟡 |
 | 🙈 **Tirar do Google / pôr no Google** | `provisoria: true` ou `false` no `.md` | 🟢 |
 
+**Não use o nome `participacao-social.md`** para uma página deste tipo: esse arquivo é da página Participação social (ver abaixo).
+
 **Como escrever o texto no `.md`:** linha em branco separa parágrafos. `## Título` = título azul grande. `### Título` = subtítulo em negrito, colado ao parágrafo de baixo. `1.`, `2.`… = lista com i., ii., iii. `- ` = lista com •. `[texto](https://…)` = link (azul, negrito e sublinhado). `[e-mail](mailto:nome@dominio)` = link de e-mail.
+
+### Transparência > Participação social
+
+**Endereço:** /homolog/transparencia/participacao-social/ · **🧱 Estrutura:** [pages/transparencia/participacao-social/index.astro](../sites/home/src/pages/transparencia/participacao-social/index.astro) · **📝 Conteúdo:** [transparencia/participacao-social.md](../sites/home/src/content/transparencia/participacao-social.md)
+
+O arquivo fica na pasta `transparencia/`, mas **não** segue o modelo de Acesso à informação: tem coleção própria (`participacaoSocial` no `content.config.ts`), e a coleção `transparencia` o ignora.
+
+| Quero mudar… | Onde | Risco |
+|---|---|---|
+| 📝 **Título e texto do topo** | `participacao-social.md` → `hero` | 🟢 |
+| ➕ **Os cards** (título, texto, botão e link) | `participacao-social.md` → `cards` (um item por card; `link: ''` = botão sem clique) | 🟢 |
+| 🧱 **A trilha do topo** (Início / Transparência) | `index.astro`, lista `trilha` ("Transparência" fica sem clique até a página existir) | 🟡 |
+| 🎨 **Grade e visual dos cards** (3 colunas no computador, 2 no tablet, 1 no celular) | [site.css](../sites/home/src/styles/site.css), bloco "Grade de cards (Participação social)" (`.grade-cards`, `.card-link`) e a parte de Responsividade | 🟡 |
 
 ---
 
@@ -151,7 +167,7 @@ Ficam em [sites/home/src/components/](../sites/home/src/components/). Mudar um c
 | Componente | O que é | Onde aparece |
 |---|---|---|
 | `Botao.astro` | Botão (azul, contorno, branco, cores dos programas) | Em quase todas as páginas |
-| `Hero.astro` | Topo das páginas internas (trilha "Início > …", título e texto) | Sobre, Comunicação, Publicações, Produtos digitais, notícias |
+| `Hero.astro` | Topo das páginas internas (trilha "Início > …", título e texto) | Sobre, Comunicação, Publicações, Produtos digitais, Participação social, notícias |
 | `Breadcrumb.astro` | A trilha "Início > Comunicação > …" | Dentro do Hero |
 | `Carrossel.astro` | Fileira de cards com setas | Destaques (Início), Revistas e Cartilhas |
 | `Galeria.astro` | Fotos com pontinhos para trocar. Com `automatico={segundos}`, passam sozinhas | Parcerias (automática, 10 s) e Praça (Início), capas (Comunicação) |

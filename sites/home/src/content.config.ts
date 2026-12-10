@@ -10,6 +10,7 @@
  *   eixos.yaml            → texto dos cards dos 5 eixos (versão de hover; Início e Sobre)
  *   publicacoes.yaml      → revistas ADE SAMPA News e cartilhas
  *   transparencia/*.md    → páginas de texto de Transparência > Acesso à informação (o nome do arquivo vira o endereço)
+ *   transparencia/participacao-social.md → página Transparência > Participação social (coleção própria)
  *
  * Como editar: docs/CONTEUDO_HOME.md. O build falha com uma mensagem clara se faltar um campo.
  */
@@ -51,7 +52,8 @@ const noticias = defineCollection({
  * Endereço: transparencia/acesso-a-informacao/<nome-do-arquivo>/. Modelo: pages/transparencia/acesso-a-informacao/[slug].astro.
  */
 const transparencia = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/transparencia' }),
+  // participacao-social.md fica nesta pasta, mas tem coleção própria (participacaoSocial, abaixo).
+  loader: glob({ pattern: ['**/*.md', '!participacao-social.md'], base: './src/content/transparencia' }),
   schema: z.object({
     titulo: z.string(),
     /** Texto para o Google e redes sociais. */
@@ -272,4 +274,15 @@ const parceriasGovernamentais = defineCollection({
   }),
 });
 
-export const collections = { eixos, noticias, transparencia, categorias, destaques, publicacoes, inicio, sobre, comunicacao, paginaPublicacoes, produtosDigitais, parceriasGovernamentais };
+/** Página Transparência > Participação social. Endereço: transparencia/participacao-social/. */
+const participacaoSocial = defineCollection({
+  loader: glob({ pattern: 'participacao-social.md', base: './src/content/transparencia' }),
+  schema: z.object({
+    titulo: z.string(),
+    descricao: z.string(),
+    hero: z.object({ titulo: z.string(), texto: z.string() }),
+    cards: z.array(z.object({ titulo: z.string(), texto: z.string(), botao })).min(1),
+  }),
+});
+
+export const collections = { eixos, noticias, transparencia, categorias, destaques, publicacoes, inicio, sobre, comunicacao, paginaPublicacoes, produtosDigitais, parceriasGovernamentais, participacaoSocial };

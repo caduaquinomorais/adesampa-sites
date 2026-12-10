@@ -4,7 +4,7 @@
 # Para criar outra página igual: copie este arquivo, troque o nome e os textos.
 titulo: 'Regulamento Interno de Compras, Contratações, Alienações e Parcerias'
 # Texto curto para o Google e para o compartilhamento em redes (até ~160 caracteres).
-descricao: 'Regulamento Interno de Compras, Contratações, Alienações e Parcerias'
+descricao: 'Regulamento Interno de Compras, Contratações, Alienações e Parcerias (RICCAP) da ADE SAMPA, versões anteriores do RILAC e legislação relacionada.'
 # Data e hora da atualização (aparecem em azul acima do texto).
 data: 2026-12-08
 hora: '09:05'

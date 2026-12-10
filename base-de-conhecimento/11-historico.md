@@ -11,7 +11,23 @@ O que foi feito em cada commit, do mais recente para o mais antigo, com os arqui
 
 ---
 
-## Commit pendente — Páginas de Transparência (Acesso à informação) (08/12/2026)
+## Commit pendente — Transparência > Participação social no padrão do projeto e descrições das páginas (10/12/2026)
+
+**Mensagem sugerida:** "Transparência: Participação social no padrão do projeto (conteúdo em .md, Hero, grade responsiva) e descrições de cada página"
+
+A página Participação social (esqueleto de `6ac4dd4`) passou para o padrão das 3 camadas: textos e cards no `.md`, coleção própria e o `Hero` padrão, sem etiqueta. A grade de cards ganhou as regras de tablet e de celular, e a regra `.relacionadas .container` (Notícias), apagada por engano, voltou. As páginas de Acesso à informação ganharam uma `descricao` própria: antes, duas tinham o texto do exemplo do Figma e três repetiam o título. Decisão H-21, pendência P-H11.
+
+| Arquivo | Linhas | O quê |
+|---|---|---|
+| `sites/home/src/pages/transparencia/participacao-social/index.astro` | arquivo reescrito | Página com `getEntry`, `Hero` e grade de cards |
+| `sites/home/src/content/transparencia/participacao-social.md` | arquivo novo | Título, texto do topo e cards |
+| `sites/home/src/content.config.ts` | 13, 55–56, 277–288 | Coleção `participacaoSocial`; `transparencia` ignora esse arquivo |
+| `sites/home/src/components/Hero.astro` | 11 | Trilha aceita `pendente` |
+| `sites/home/src/styles/site.css` | 462–466, 550, 579 | Grade de cards, `.relacionadas .container` e responsividade |
+| `sites/home/src/content/transparencia/{institucional,competencias-atribuicoes,organograma,normas-internas,riccap}.md` | 7 | `descricao` de cada página |
+| `base-de-conhecimento/01-mapa-home.md` · `docs/CONTEUDO_HOME.md` · `docs/DECISOES_HOME.md` | 31, 123, 134, 144, 148–160, 170 · 23 · 226, 236–241, 253 | Onde mexer, H-21 e P-H11 |
+
+## 8cbe9be — Páginas de Transparência (Acesso à informação) (08/12/2026)
 
 **Mensagem sugerida:** "Transparência: modelo de página de texto em Acesso à informação, com o exemplo do Figma"
 

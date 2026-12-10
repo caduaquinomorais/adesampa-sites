@@ -8,7 +8,7 @@ import Breadcrumb from './Breadcrumb.astro';
 import urlFormas from '../assets/icones/formas-sobre.svg?url';
 
 interface Props {
-  trilha: { rotulo: string; href?: string }[];
+  trilha: { rotulo: string; href?: string; pendente?: boolean }[];
   titulo: string;
   texto: string;
   etiqueta?: string;

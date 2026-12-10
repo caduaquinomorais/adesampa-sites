@@ -4,7 +4,7 @@
 # Para criar outra página igual: copie este arquivo, troque o nome e os textos.
 titulo: 'Normas Internas'
 # Texto curto para o Google e para o compartilhamento em redes (até ~160 caracteres).
-descricao: 'Normas Internas'
+descricao: 'Normativas internas da ADE SAMPA para consulta: documentos anteriores e posteriores a 20/05/2025.'
 # Data e hora da atualização (aparecem em azul acima do texto).
 data: 2026-12-08
 hora: '09:05'

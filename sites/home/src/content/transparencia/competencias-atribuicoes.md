@@ -4,7 +4,7 @@
 # Para criar outra página igual: copie este arquivo, troque o nome e os textos.
 titulo: 'Competências e atribuições definidas por LEI'
 # Texto curto para o Google e para o compartilhamento em redes (até ~160 caracteres).
-descricao: 'Programa de Integridade e Boas Práticas (PIBP) 2025-2028: níveis de maturidade, eixos, canais de consulta e de denúncia.'
+descricao: 'Competências e atribuições da ADE SAMPA definidas pela Lei Municipal nº 15.838/2013: objetivos, visão, missão, valores e legislação relacionada.'
 # Data e hora da atualização (aparecem em azul acima do texto).
 data: 2026-12-08
 hora: '09:05'
