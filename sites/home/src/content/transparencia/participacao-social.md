@@ -9,7 +9,10 @@ hero:
 
 # Um card por canal, na ordem da página. link: '' = pendente (o botão aparece, mas não clica).
 cards:
-  - titulo: 'Card 1'
-    texto: 'Descrição do card.'
-    botao: { texto: 'Acesse a página', link: '' }
+  - titulo: 'Audiências Públicas'
+    texto: 'Instrumentos de participação social para debater com a população temas de relevância e políticas públicas.'
+    botao: { texto: 'Acesse a página', link: 'transparencia/acesso-a-informacao/audiencias-publicas/' }
+  - titulo: 'Conferências'
+    texto: 'Espaços de participação e debate entre a Prefeitura de São Paulo e a sociedade civil sobre políticas públicas.'
+    botao: { texto: 'Acesse a página', link: 'transparencia/acesso-a-informacao/conferencias/' }
 ---

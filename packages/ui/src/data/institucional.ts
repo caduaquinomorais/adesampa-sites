@@ -196,7 +196,24 @@ export const CABECALHO: Cabecalho = congelar({
         link('Contato', pagina('home', 'comunicacao/#contato')),
       ],
     },
-    { chave: 'transparencia', rotulo: 'Transparência', link: '', seta: false }, // TODO-LINK
+    {
+      chave: 'transparencia',
+      rotulo: 'Transparência',
+      // Ainda não existe a página "Transparência" (P-H10): o item abre um menu suspenso com as páginas que já existem.
+      // Competências, Organograma, RICCAP e Normas internas ficam no Institucional; Audiências e Conferências, na Participação social.
+      link: pagina('home', 'transparencia/acesso-a-informacao/institucional/'),
+      seta: true,
+      submenu: [
+        link('Institucional', pagina('home', 'transparencia/acesso-a-informacao/institucional/')),
+        link('Participação social', pagina('home', 'transparencia/participacao-social/')),
+        link('Canal de denúncia', pagina('home', 'transparencia/acesso-a-informacao/canal-de-denuncia/')),
+        link('Proteção de dados (LGPD)', pagina('home', 'transparencia/acesso-a-informacao/lgpd/')),
+        link('Política de privacidade', pagina('home', 'transparencia/acesso-a-informacao/politica-de-privacidade/')),
+        link('Segurança da informação', pagina('home', 'transparencia/acesso-a-informacao/politica-de-seguranca-da-informacao/')),
+        link('Observatório MEI', pagina('home', 'transparencia/acesso-a-informacao/observatorio-mei/')),
+        link('Estágios', pagina('home', 'transparencia/acesso-a-informacao/estagios/')),
+      ],
+    },
     // Página provisória (em produção): parcerias-governamentais/ no site Home. Figma: frame "Parcerias Governamentais" (966:21749).
     { chave: 'governamental', rotulo: 'Governamental', link: pagina('home', 'parcerias-governamentais/'), seta: false },
   ],
@@ -348,7 +365,7 @@ export const RODAPE: Rodape = congelar({
   ],
   /** Colunas do mapa do site (links vazios = TODO-LINK). Textos copiados exatamente do Figma. */
   colunas: [
-    { titulo: 'ADE SAMPA', cor: 'empreende', links: [link('Início', pagina('home')), link('Sobre nós', pagina('home', 'sobre/')), link('Transparência')] },
+    { titulo: 'ADE SAMPA', cor: 'empreende', links: [link('Início', pagina('home')), link('Sobre nós', pagina('home', 'sobre/')), link('Transparência', pagina('home', 'transparencia/acesso-a-informacao/institucional/'))] },
     {
       titulo: 'Sampa Empreende',
       cor: 'empreende',
@@ -385,9 +402,9 @@ export const RODAPE: Rodape = congelar({
       cor: 'empreende',
       links: [
         link('Teia: coworkings e estúdios públicos', pagina('teia')),
-        link('Sampa Ensina'),
-        link('Gestão Sampa'),
-        link('Data Sampa'),
+        link('Sampa Ensina', pagina('home', 'comunicacao/produtos-digitais/#sampa-ensina')),
+        link('Gestão Sampa', pagina('home', 'comunicacao/produtos-digitais/#gestao-sampa')),
+        link('Data Sampa', pagina('home', 'comunicacao/produtos-digitais/#data-sampa')),
         link('Praça Victor Civita'),
       ],
     },
@@ -403,7 +420,7 @@ export const RODAPE: Rodape = congelar({
       ],
     },
   ],
-  legais: [link('Termos de uso'), link('Privacidade (LGPD)'), link('Acessibilidade')], // TODO-LINK
+  legais: [link('Termos de uso'), link('Privacidade (LGPD)', pagina('home', 'transparencia/acesso-a-informacao/politica-de-privacidade/')), link('Acessibilidade')], // TODO-LINK: Termos de uso e Acessibilidade
   empresa: 'ADE SAMPA – Agência São Paulo de Desenvolvimento',
   cnpj: 'CNPJ: 21.154.061/0001-83',
   endereco:

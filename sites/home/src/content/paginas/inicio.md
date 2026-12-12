@@ -57,15 +57,15 @@ produtos:
     - id: sampa-ensina
       nome: 'Sampa Ensina'
       texto: 'Plataforma aberta de capacitação online com cursos gratuitos e trilhas de aprendizagem para empreendedores.'
-      link: '' # TODO-LINK
+      link: 'comunicacao/produtos-digitais/#sampa-ensina'
     - id: gestao-sampa
       nome: 'Gestão Sampa'
       texto: 'Sistema de gestão empresarial para o gerenciamento completo do negócio com informações sincronizadas e automatizadas.'
-      link: '' # TODO-LINK
+      link: 'comunicacao/produtos-digitais/#gestao-sampa'
     - id: data-sampa
       nome: 'Data Sampa'
       texto: 'Ferramenta de inteligência de dados com mapas interativos, dashboards, story maps e imagens de satélite recentes e históricas.'
-      link: '' # TODO-LINK
+      link: 'comunicacao/produtos-digitais/#data-sampa'
 
 praca:
   etiqueta: 'Espaço público'
