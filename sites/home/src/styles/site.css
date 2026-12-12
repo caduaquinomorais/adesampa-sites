@@ -566,6 +566,9 @@ a.card-publicacao:hover .card-publicacao__titulo { text-decoration: underline; }
     /* As quebras de linha do Figma (desenhadas para 1440 px) não valem em telas menores. */
     .h-display.quebras, .cabecalho-centro .quebras, .numeros__texto.quebras, .card-destaque .quebras, .hero__texto.quebras { white-space: normal; }
     .card-email a { display: inline-flex; align-items: center; min-height: 44px; }
+    /* "Acesse a plataforma" (produtos digitais do Início): 14 px de altura → área de toque de 44 px.
+       A margem negativa devolve os 30 px a mais, e o desenho do card não muda. */
+    .link-seta { min-height: 44px; margin-block: -15px; }
     .carrossel--esmaecido::before, .carrossel--esmaecido::after { display: none; }
 }
 
