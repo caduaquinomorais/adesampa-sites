@@ -204,14 +204,16 @@ export const CABECALHO: Cabecalho = congelar({
       link: pagina('home', 'transparencia/acesso-a-informacao/institucional/'),
       seta: true,
       submenu: [
-        link('Institucional', pagina('home', 'transparencia/acesso-a-informacao/institucional/')),
+        link('Acesso a Informação', pagina('home', 'transparencia/acesso-a-informacao/')),
         link('Participação social', pagina('home', 'transparencia/participacao-social/')),
-        link('Canal de denúncia', pagina('home', 'transparencia/acesso-a-informacao/canal-de-denuncia/')),
         link('Proteção de dados (LGPD)', pagina('home', 'transparencia/acesso-a-informacao/lgpd/')),
+        link('Editais', 'https://adesampa.com.br/adeeditais/'),
+        link('Observatório MEI', pagina('home', 'transparencia/acesso-a-informacao/observatorio-mei/')),
         link('Política de privacidade', pagina('home', 'transparencia/acesso-a-informacao/politica-de-privacidade/')),
         link('Segurança da informação', pagina('home', 'transparencia/acesso-a-informacao/politica-de-seguranca-da-informacao/')),
-        link('Observatório MEI', pagina('home', 'transparencia/acesso-a-informacao/observatorio-mei/')),
         link('Estágios', pagina('home', 'transparencia/acesso-a-informacao/estagios/')),
+        link('Canal de denúncia', pagina('home', 'transparencia/acesso-a-informacao/canal-de-denuncia/')),
+
       ],
     },
     // Página provisória (em produção): parcerias-governamentais/ no site Home. Figma: frame "Parcerias Governamentais" (966:21749).
