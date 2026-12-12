@@ -16,15 +16,15 @@ botoes:
   - texto: 'Competências e atribuições'
     link: 'transparencia/acesso-a-informacao/competencias-atribuicoes/'
   - texto: 'Organograma e estrutura administrativa'
-    link: ''  # TODO-LINK
+    link: 'transparencia/acesso-a-informacao/organograma/'
   - texto: 'Lista de servidores e contatos'
     link: ''  # TODO-LINK
   - texto: 'Agenda do presidente'
     link: ''  # TODO-LINK
   - texto: 'Regimento de compras'
-    link: ''  # TODO-LINK
+    link: 'transparencia/acesso-a-informacao/riccap/'
   - texto: 'Normas internas'
-    link: ''  # TODO-LINK
+    link: 'transparencia/acesso-a-informacao/normas-internas/'
   - texto: 'Estatuto'
     link: 'https://legislacao.prefeitura.sp.gov.br/decreto-54661-de-5-de-dezembro-de-2013'
   - texto: 'Regimento interno'
