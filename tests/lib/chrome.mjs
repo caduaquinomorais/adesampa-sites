@@ -149,8 +149,11 @@ export async function carregar(cdp, url, largura, altura = 900, { simples = fals
   })`);
   await sleep(100);
   // Imagens lazy fora da tela na horizontal (carrosséis) nunca carregam: limite de 5 s na espera.
+  // Imagens ocultas (tamanho zero, ex.: ícones lazy do mega-menu fechado) também nunca carregam e não
+  // aparecem na captura: ficam de fora da espera. Sem isso, TODA carga esperava os 5 s inteiros
+  // (~29 s por página × 34 páginas: o teste visual do home passou de 15 min no CI, PR #1).
   await cdp.avaliar(`Promise.race([
-    Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; }))]),
+    Promise.all([document.fonts.ready, ...[...document.images].filter((i) => { const b = i.getBoundingClientRect(); return b.width > 0 && b.height > 0; }).map((i) => i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; }))]),
     new Promise((r) => setTimeout(r, 5000)),
   ]).then(() => { window.scrollTo(0, 0); return true; })`);
   await sleep(150);

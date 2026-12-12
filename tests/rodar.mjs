@@ -49,7 +49,10 @@ for (const b of selecionadas) {
     const erros = saida.split('\n').filter((l) => /✗|Error|FALHA/.test(l)).map((l) => l.trim()).filter(Boolean);
     for (const l of erros.slice(0, 8)) console.log(`::error title=${b.nome.replace(/[:,]/g, ' ')}::${l.replace(/%/g, '%25').slice(0, 900)}`);
   }
-  if (r.error?.code === 'ETIMEDOUT') console.log(`✗ ${b.nome}: passou de 15 minutos (travou?)`);
+  if (r.error?.code === 'ETIMEDOUT') {
+    console.log(`✗ ${b.nome}: passou de 15 minutos (travou?)`);
+    if (noCI) console.log(`::error title=${b.nome.replace(/[:,]/g, ' ')}::Passou de 15 minutos e foi interrompida (travou ou ficou lenta demais).`);
+  }
   if (r.status !== 0) { falhas++; console.log(`✗ ${b.nome}`); if (!process.env.ADESAMPA_TESTES_CONTINUAR) break; continue; }
   console.log(`✓ ${b.nome}`);
 }
