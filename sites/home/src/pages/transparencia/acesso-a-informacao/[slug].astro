@@ -24,12 +24,10 @@ const { pagina } = Astro.props;
 const d = pagina.data;
 const { Content } = await render(pagina);
 
-// TODO-LINK: "Transparência" e "Acesso à informação" ainda não existem. Quando existirem,
-// troque `pendente: true` por `href: caminho('transparencia/')` e `href: caminho('transparencia/acesso-a-informacao/')`.
 const trilha = [
   { rotulo: 'Início', href: caminho() },
-  { rotulo: 'Transparência', pendente: true },
-  { rotulo: 'Acesso à informação', pendente: true },
+  { rotulo: 'Transparência', href: caminho('transparencia/') },
+  { rotulo: 'Acesso à informação', href: caminho('transparencia/acesso-a-informacao/') },
   { rotulo: d.titulo },
 ];
 const dataTexto = formatarDataExtenso(d.data) + (d.hora ? ` — ${d.hora}` : '');

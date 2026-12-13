@@ -52,8 +52,8 @@ const noticias = defineCollection({
  * Endereço: transparencia/acesso-a-informacao/<nome-do-arquivo>/. Modelo: pages/transparencia/acesso-a-informacao/[slug].astro.
  */
 const transparencia = defineCollection({
-  // participacao-social.md fica nesta pasta, mas tem coleção própria (participacaoSocial, abaixo).
-  loader: glob({ pattern: ['**/*.md', '!participacao-social.md'], base: './src/content/transparencia' }),
+  // transparencia.md, participacao-social.md e acesso-a-informacao.md ficam nesta pasta, mas têm coleção própria (abaixo).
+  loader: glob({ pattern: ['**/*.md', '!transparencia.md', '!participacao-social.md', '!acesso-a-informacao.md'], base: './src/content/transparencia' }),
   schema: z.object({
     titulo: z.string(),
     /** Texto para o Google e redes sociais. */
@@ -274,15 +274,31 @@ const parceriasGovernamentais = defineCollection({
   }),
 });
 
+/** Páginas de Transparência com topo + grade de cards (Transparência, Participação social, Acesso à informação). */
+const paginaDeCards = z.object({
+  titulo: z.string(),
+  descricao: z.string(),
+  /** etiqueta: selo azul acima do título (opcional). */
+  hero: z.object({ etiqueta: z.string().optional(), titulo: z.string(), texto: z.string() }),
+  cards: z.array(z.object({ titulo: z.string(), texto: z.string(), botao })).min(1),
+});
+
+/** Página Transparência (principal da área). Endereço: transparencia/. Figma: 689:58711. */
+const paginaTransparencia = defineCollection({
+  loader: glob({ pattern: 'transparencia.md', base: './src/content/transparencia' }),
+  schema: paginaDeCards,
+});
+
 /** Página Transparência > Participação social. Endereço: transparencia/participacao-social/. */
 const participacaoSocial = defineCollection({
   loader: glob({ pattern: 'participacao-social.md', base: './src/content/transparencia' }),
-  schema: z.object({
-    titulo: z.string(),
-    descricao: z.string(),
-    hero: z.object({ titulo: z.string(), texto: z.string() }),
-    cards: z.array(z.object({ titulo: z.string(), texto: z.string(), botao })).min(1),
-  }),
+  schema: paginaDeCards,
 });
 
-export const collections = { eixos, noticias, transparencia, categorias, destaques, publicacoes, inicio, sobre, comunicacao, paginaPublicacoes, produtosDigitais, parceriasGovernamentais, participacaoSocial };
+/** Página Transparência > Acesso à informação. Endereço: transparencia/acesso-a-informacao/. */
+const acessoInformacao = defineCollection({
+  loader: glob({ pattern: 'acesso-a-informacao.md', base: './src/content/transparencia' }),
+  schema: paginaDeCards,
+});
+
+export const collections = { eixos, noticias, transparencia, categorias, destaques, publicacoes, inicio, sobre, comunicacao, paginaPublicacoes, produtosDigitais, parceriasGovernamentais, paginaTransparencia, participacaoSocial, acessoInformacao };

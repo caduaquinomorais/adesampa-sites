@@ -199,21 +199,22 @@ export const CABECALHO: Cabecalho = congelar({
     {
       chave: 'transparencia',
       rotulo: 'Transparência',
-      // Ainda não existe a página "Transparência" (P-H10): o item abre um menu suspenso com as páginas que já existem.
-      // Competências, Organograma, RICCAP e Normas internas ficam no Institucional; Audiências e Conferências, na Participação social.
-      link: pagina('home', 'transparencia/acesso-a-informacao/institucional/'),
+      // O item abre um menu suspenso com itens e ordem iguais ao site antigo; a página principal é transparencia/ (Figma 689:58711).
+      // Institucional, Competências, Organograma, RICCAP e Normas internas ficam no Acesso à informação; Audiências e Conferências, na Participação social.
+      link: pagina('home', 'transparencia/'),
       seta: true,
       submenu: [
-        link('Acesso a Informação', pagina('home', 'transparencia/acesso-a-informacao/')),
+        link('Acesso à Informação', pagina('home', 'transparencia/acesso-a-informacao/')),
         link('Participação social', pagina('home', 'transparencia/participacao-social/')),
-        link('Proteção de dados (LGPD)', pagina('home', 'transparencia/acesso-a-informacao/lgpd/')),
+        link('Carta de serviços'), // TODO-LINK: página ainda não existe
+        link('Proteção de dados pessoais', pagina('home', 'transparencia/acesso-a-informacao/lgpd/')),
         link('Editais', 'https://adesampa.com.br/adeeditais/'),
         link('Observatório MEI', pagina('home', 'transparencia/acesso-a-informacao/observatorio-mei/')),
+        link('Comunicados'), // TODO-LINK: página ainda não existe
         link('Política de privacidade', pagina('home', 'transparencia/acesso-a-informacao/politica-de-privacidade/')),
-        link('Segurança da informação', pagina('home', 'transparencia/acesso-a-informacao/politica-de-seguranca-da-informacao/')),
+        link('Política de segurança', pagina('home', 'transparencia/acesso-a-informacao/politica-de-seguranca-da-informacao/')),
         link('Estágios', pagina('home', 'transparencia/acesso-a-informacao/estagios/')),
         link('Canal de denúncia', pagina('home', 'transparencia/acesso-a-informacao/canal-de-denuncia/')),
-
       ],
     },
     // Página provisória (em produção): parcerias-governamentais/ no site Home. Figma: frame "Parcerias Governamentais" (966:21749).
@@ -367,7 +368,7 @@ export const RODAPE: Rodape = congelar({
   ],
   /** Colunas do mapa do site (links vazios = TODO-LINK). Textos copiados exatamente do Figma. */
   colunas: [
-    { titulo: 'ADE SAMPA', cor: 'empreende', links: [link('Início', pagina('home')), link('Sobre nós', pagina('home', 'sobre/')), link('Transparência', pagina('home', 'transparencia/acesso-a-informacao/institucional/'))] },
+    { titulo: 'ADE SAMPA', cor: 'empreende', links: [link('Início', pagina('home')), link('Sobre nós', pagina('home', 'sobre/')), link('Transparência', pagina('home', 'transparencia/'))] },
     {
       titulo: 'Sampa Empreende',
       cor: 'empreende',

@@ -238,7 +238,15 @@ Figma: "Exemplo de página de transparência (2)" (689:61904), lido pelo conecto
 - **Endereço:** `/transparencia/participacao-social/`. Estrutura: `pages/transparencia/participacao-social/index.astro`, com o `Hero` padrão (sem etiqueta) e uma grade de cards (título, texto e botão).
 - **Conteúdo:** `content/transparencia/participacao-social.md`. Fica na pasta de Transparência porque a página faz parte dela, mas tem coleção própria (`participacaoSocial`). A coleção `transparencia` ignora esse arquivo, que assim não vira uma página de Acesso à informação.
 - **Visual:** `.grade-cards` e `.card-link` no `site.css`, com 3 colunas no computador, 2 até 1023 px e 1 até 767 px.
-- **Trilha:** "Transparência" aparece sem clique (`pendente`). Para isso, o `Hero.astro` passou a aceitar `pendente` nos itens da trilha.
+- **Trilha:** "Transparência" aparece sem clique (`pendente`). Para isso, o `Hero.astro` passou a aceitar `pendente` nos itens da trilha. (Desde a H-22, "Transparência" é link.)
+
+## H-22 — Transparência e Acesso à informação (12/12/2026)
+
+- **Transparência** (`/transparencia/`): Figma "Transparência" (689:58711), lido pela API REST. Topo marinho com título e texto (a etiqueta "documentos e editais" do Figma foi retirada a pedido do usuário em 13/12/2026); 11 cards com "Acesse a página". Estrutura: `pages/transparencia/index.astro`; conteúdo: `content/transparencia/transparencia.md` (coleção `paginaTransparencia`).
+- **Acesso à informação** (`/transparencia/acesso-a-informacao/`): textos e 12 cards copiados do site antigo (adesampa.com.br), a pedido do usuário. O Figma tem esta tela ("Exemplo de página de transparência (1)", 689:60561), com o texto da LAI fora do topo e botões "Acesse a página", mas o usuário preferiu manter a versão do site antigo. Conteúdo: `content/transparencia/acesso-a-informacao.md` (coleção `acessoInformacao`).
+- As três páginas de cards (Transparência, Acesso à informação, Participação social) usam o mesmo esquema (`paginaDeCards` no `content.config.ts`) e a mesma grade (`.grade-cards`).
+- **Links:** "Transparência" virou link na trilha de todas as páginas da área, e "Acesso à informação" na trilha das páginas de texto. O "Transparência" do rodapé leva a `/transparencia/`.
+- **Menu:** itens e ordem iguais ao site antigo. "Carta de serviços" (nome do Figma; no site antigo era "Quadro de serviços") e "Comunicados" ficam pendentes.
 
 ## Pendências de conteúdo (confirmar com a ADE SAMPA)
 
@@ -249,7 +257,7 @@ Figma: "Exemplo de página de transparência (2)" (689:61904), lido pelo conecto
 | P-H3 | Início ("13 anos") × Sobre ("Há 14 anos") | Os números divergem no Figma. |
 | P-H4 | Links pendentes | Programas, redes sociais, links legais, sites dos 5 programas, produtos digitais, botões dos destaques, "Ver programação completa", manuais (PDF) e PDFs das revistas e cartilhas. |
 | P-H5 | Revistas 1ª a 3ª edição | Os textos alternativos das capas são genéricos. Faltam os temas de cada edição. |
-| P-H10 | Transparência (H-20) | Conteúdo e se o design muda; criar as páginas "Transparência" e "Acesso à informação" para a trilha ganhar clique. Enquanto isso (12/12/2026), o item do menu abre um menu suspenso com as páginas que já existem, e "Transparência" no rodapé leva ao Institucional. |
+| P-H10 | Transparência (H-20, H-22) | Páginas "Transparência" e "Acesso à informação" criadas em 12/12/2026. Faltam páginas e links de 10 cards do Acesso à informação e de "Carta de serviços" e "Comunicados" (card e menu). Revisar o texto do card "Informações classificadas e desclassificadas" (copiado do site antigo, parece ser do card de LGPD). |
 | P-H11 | Participação social (H-21) | Texto do topo e cards definitivos (hoje há 1 card de exemplo, com o link pendente). |
 | ~~P-H9~~ | Parcerias governamentais (H-19) | ✅ Resolvida em 8c2ab02 (e-mail e link do Espaço Motoboy preenchidos). |
 | P-H8 | Mapa do Teia (H-16) | Citar o Google Maps na política de privacidade (o mapa carrega sem clique) e passar o mapa do My Maps para uma conta institucional (hoje mostra o nome e a foto de uma conta pessoal). |

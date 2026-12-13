@@ -24,6 +24,8 @@ Como transformar uma tela do Figma em página, e como lidar com os limites de us
 | Sampa Empreende | `412:24382` | `sites/empreende/src/pages/index.astro` (teste: `tests/visual/figma-empreende.json`) |
 | Teia | `212:2903` | `sites/teia/src/pages/index.astro` |
 | Parcerias governamentais | `966:21749` | `sites/home/src/pages/parcerias-governamentais/` |
+| Transparência | `689:58711` | `sites/home/src/pages/transparencia/index.astro` |
+| Exemplo de página de transparência (2) | `689:61904` | `sites/home/src/pages/transparencia/acesso-a-informacao/[slug].astro` |
 
 Cada página `.astro` cita o frame no comentário do topo.
 

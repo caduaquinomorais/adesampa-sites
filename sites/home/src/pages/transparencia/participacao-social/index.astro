@@ -14,10 +14,9 @@ const entrada = await getEntry('participacaoSocial', 'participacao-social');
 if (!entrada) throw new Error('Falta src/content/transparencia/participacao-social.md');
 const p = entrada.data;
 
-// TODO-LINK: quando "Transparência" existir, troque `pendente: true` por `href: caminho('transparencia/')`.
 const trilha = [
   { rotulo: 'Início', href: caminho() },
-  { rotulo: 'Transparência', pendente: true },
+  { rotulo: 'Transparência', href: caminho('transparencia/') },
   { rotulo: p.hero.titulo },
 ];
 ---
