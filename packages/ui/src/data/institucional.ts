@@ -206,7 +206,7 @@ export const CABECALHO: Cabecalho = congelar({
       submenu: [
         link('Acesso à Informação', pagina('home', 'transparencia/acesso-a-informacao/')),
         link('Participação social', pagina('home', 'transparencia/participacao-social/')),
-        link('Carta de serviços'), // TODO-LINK: página ainda não existe
+        link('Carta de serviços', 'https://prefeitura.sp.gov.br/web/desenvolvimento/w/ade-sampa'), // Carta de serviços da ADE SAMPA no site da Prefeitura ("Quadro de serviços" no site antigo)
         link('Proteção de dados pessoais', pagina('home', 'transparencia/acesso-a-informacao/lgpd/')),
         link('Editais', 'https://adesampa.com.br/adeeditais/'),
         link('Observatório MEI', pagina('home', 'transparencia/acesso-a-informacao/observatorio-mei/')),

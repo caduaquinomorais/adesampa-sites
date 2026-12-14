@@ -18,7 +18,7 @@ cards:
     botao: { texto: 'Acesse a página', link: 'transparencia/participacao-social/' }
   - titulo: 'Carta de serviços'
     texto: 'Consulte a Carta de Serviços ao Cidadão, com informações sobre os serviços oferecidos, orientações de acesso e os canais disponíveis para atendimento.'
-    botao: { texto: 'Acesse a página', link: '' }
+    botao: { texto: 'Acesse a página', link: 'https://prefeitura.sp.gov.br/web/desenvolvimento/w/ade-sampa' }
   - titulo: 'Editais'
     texto: 'Acesse editais de compras, contratações, seleções, chamamentos públicos, credenciamentos e parcerias.'
     botao: { texto: 'Acesse a página', link: 'https://adesampa.com.br/adeeditais/' }
