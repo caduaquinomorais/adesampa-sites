@@ -21,4 +21,7 @@ cards:
   - titulo: 'Eventos e Promoção da Cidadania'
     texto: 'Encontros e eventos abertos ao público para colaboração e troca de experiências entre a sociedade civil e a Prefeitura.'
     botao: { texto: 'Acesse a página', link: 'transparencia/acesso-a-informacao/eventos/' }
+  - titulo: 'Fundos Públicos'
+    texto: 'Fundos municipais que concentram recursos para atividades e projetos específicos de políticas públicas.'
+    botao: { texto: 'Acesse a página', link: 'transparencia/acesso-a-informacao/fundos-publicos/' }
 ---
