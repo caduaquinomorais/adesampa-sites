@@ -12,8 +12,6 @@ hora: '09:05'
 provisoria: false
 ---
 
-## Audiências Públicas
-
 As audiências públicas são instrumentos de **participação social** na tomada de decisões administrativas, destinadas à promoção de debates para a obtenção de manifestações dos cidadãos em questões de relevância para a sociedade.
 
 É um espaço onde os Poderes Executivo, Legislativo e Judiciário podem expor um tema ou debater com a população sobre a formulação de uma política pública.

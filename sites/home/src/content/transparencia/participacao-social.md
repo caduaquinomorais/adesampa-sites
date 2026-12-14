@@ -15,4 +15,7 @@ cards:
   - titulo: 'Conferências'
     texto: 'Espaços de participação e debate entre a Prefeitura de São Paulo e a sociedade civil sobre políticas públicas.'
     botao: { texto: 'Acesse a página', link: 'transparencia/acesso-a-informacao/conferencias/' }
+  - titulo: 'Consultas Públicas'
+    texto: 'Mecanismo de participação social para receber contribuições da população sobre projetos e medidas da Administração Pública.'
+    botao: { texto: 'Acesse a página', link: 'transparencia/acesso-a-informacao/consultas-publicas/' }
 ---
