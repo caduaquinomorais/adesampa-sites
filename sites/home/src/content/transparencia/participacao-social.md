@@ -18,4 +18,7 @@ cards:
   - titulo: 'Consultas Públicas'
     texto: 'Mecanismo de participação social para receber contribuições da população sobre projetos e medidas da Administração Pública.'
     botao: { texto: 'Acesse a página', link: 'transparencia/acesso-a-informacao/consultas-publicas/' }
+  - titulo: 'Eventos e Promoção da Cidadania'
+    texto: 'Encontros e eventos abertos ao público para colaboração e troca de experiências entre a sociedade civil e a Prefeitura.'
+    botao: { texto: 'Acesse a página', link: 'transparencia/acesso-a-informacao/eventos/' }
 ---
