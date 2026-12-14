@@ -9,6 +9,9 @@ hero:
 
 # Um card por canal, na ordem da página. link: '' = pendente (o botão aparece, mas não clica).
 cards:
+  - titulo: 'Conselhos e Órgãos Colegiados'
+    texto: 'Ferramentas de participação social na elaboração das políticas públicas, com composição, calendário e atas dos conselhos.'
+    botao: { texto: 'Acesse a página', link: 'transparencia/acesso-a-informacao/conselhos-e-orgaos-colegiados/' }
   - titulo: 'Audiências Públicas'
     texto: 'Instrumentos de participação social para debater com a população temas de relevância e políticas públicas.'
     botao: { texto: 'Acesse a página', link: 'transparencia/acesso-a-informacao/audiencias-publicas/' }
