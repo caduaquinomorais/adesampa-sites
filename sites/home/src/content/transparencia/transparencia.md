@@ -24,7 +24,7 @@ cards:
     botao: { texto: 'Acesse a página', link: 'https://adesampa.com.br/adeeditais/' }
   - titulo: 'Comunicados'
     texto: 'Confira avisos e comunicados oficiais sobre programas, projetos, processos e assuntos institucionais.'
-    botao: { texto: 'Acesse a página', link: '' }
+    botao: { texto: 'Acesse a página', link: 'comunicacao/' }
   - titulo: 'Estágios'
     texto: 'Confira oportunidades de estágio e orientações para participar dos processos seletivos.'
     botao: { texto: 'Acesse a página', link: 'transparencia/acesso-a-informacao/estagios/' }

@@ -44,7 +44,7 @@ cards:
     botao: { texto: 'Saiba mais', link: '' }
   - titulo: 'Programa de Integridade e Boas Práticas'
     texto: 'Informações sobre Programa de Integridade e Boas Práticas.'
-    botao: { texto: 'Saiba mais', link: '' }
+    botao: { texto: 'Saiba mais', link: 'transparencia/acesso-a-informacao/programa-de-integridade-boas-praticas/' }
   - titulo: 'Requerimento LGPD'
     texto: 'Informações sobre o exercício dos direitos dos titulares de dados pessoais, conforme previsto na LGPD.'
     botao: { texto: 'Saiba mais', link: 'transparencia/acesso-a-informacao/lgpd/' }
