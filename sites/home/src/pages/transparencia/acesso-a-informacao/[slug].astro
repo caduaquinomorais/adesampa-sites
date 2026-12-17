@@ -85,6 +85,23 @@ const dataTexto = formatarDataExtenso(d.data) + (d.hora ? ` — ${d.hora}` : '')
                         <p class="faq__vazio" data-faq-vazio hidden>Nenhuma pergunta encontrada. Tente outra palavra ou fale com a gente pelo SIC.</p>
                     </section>
                 )}
+                {d.agenda && (
+                    <section class="agenda" aria-labelledby="titulo-agenda">
+                        <h2 id="titulo-agenda" class="planilha__titulo">{d.agenda.titulo}</h2>
+                        {/* O Google Agenda só carrega no clique (LGPD). Sem JavaScript, fica o link para abrir no Google. */}
+                        <div class="agenda__quadro" data-agenda={d.agenda.embed} data-agenda-titulo={`${d.agenda.titulo} (Google Agenda)`}>
+                            <div class="agenda__aviso">
+                                <p>A agenda é exibida pelo Google Agenda. Ao abri-la aqui, o Google pode registrar dados da sua navegação.</p>
+                                <div class="agenda__botoes">
+                                    <button type="button" class="botao" data-agenda-botao hidden>Ver agenda</button>
+                                    <a class="botao botao--contorno" href={d.agenda.embed} target="_blank" rel="noopener noreferrer">
+                                        Abrir no Google Agenda<span class="sr-only"> (abre em nova aba)</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                )}
                 {planilha && d.planilha && (
                     <section class="planilha" aria-labelledby="titulo-planilha">
                         <h2 id="titulo-planilha" class="planilha__titulo">{d.planilha.titulo}</h2>
@@ -168,5 +185,21 @@ const dataTexto = formatarDataExtenso(d.data) + (d.hora ? ` — ${d.hora}` : '')
     };
     abrirDoLink();
     window.addEventListener('hashchange', abrirDoLink);
+  });
+
+  // Agenda: troca o aviso pelo iframe do Google Agenda quando a pessoa clica em "Ver agenda".
+  document.querySelectorAll<HTMLElement>('[data-agenda]').forEach((quadro) => {
+    const url = quadro.dataset.agenda ?? '';
+    const botao = quadro.querySelector<HTMLButtonElement>('[data-agenda-botao]');
+    if (!/^https:\/\/calendar\.google\.com\/calendar\/embed\?/.test(url) || !botao) return;
+    botao.hidden = false;
+    botao.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.src = url;
+      frame.title = quadro.dataset.agendaTitulo ?? 'Agenda';
+      frame.className = 'agenda__frame';
+      quadro.replaceChildren(frame);
+      frame.focus();
+    }, { once: true });
   });
 </script>

@@ -47,7 +47,7 @@ No Figma, o mapa é uma imagem: um painel da unidade junto com um trecho do Goog
 
 **Mapa interativo (Google My Maps).** Com `teia.mapaEmbed` preenchido em `paginas/inicio.md`, a imagem vira o iframe do My Maps sozinha quando a pessoa chega perto da seção (`src/scripts/mapa.ts`). **Atualizado em 26/11/2026 (H-16):** antes era só no clique.
 - Por que My Maps: a lista salva do Google Maps (`maps.app.goo.gl/…`) não tem código de incorporação. O My Maps tem, e as unidades são editadas lá, sem deploy.
-- A CSP libera só `frame-src https://www.google.com` (o resto continua `'self'`).
+- A CSP libera `frame-src https://www.google.com` (e, desde H-23, `https://calendar.google.com`); o resto continua `'self'`.
 - O build recusa qualquer `mapaEmbed` que não seja `https://www.google.com/maps/d/embed?mid=…`.
 - Sem JavaScript, ou com `mapaEmbed` vazio, fica só a imagem com link (`mapaLink`).
 
@@ -247,6 +247,12 @@ Figma: "Exemplo de página de transparência (2)" (689:61904), lido pelo conecto
 - As três páginas de cards (Transparência, Acesso à informação, Participação social) usam o mesmo esquema (`paginaDeCards` no `content.config.ts`) e a mesma grade (`.grade-cards`).
 - **Links:** "Transparência" virou link na trilha de todas as páginas da área, e "Acesso à informação" na trilha das páginas de texto. O "Transparência" do rodapé leva a `/transparencia/`.
 - **Menu:** itens e ordem iguais ao site antigo. "Carta de serviços" (nome do Figma; no site antigo era "Quadro de serviços") e "Comunicados" ficam pendentes.
+
+## H-23 — Agenda do presidente (17/12/2026)
+
+- Página `/transparencia/acesso-a-informacao/agenda-do-presidente/` (`content/transparencia/agenda-do-presidente.md`), ligada ao botão "Agenda do presidente" da página Institucional. Mesmo Google Agenda do site antigo; os compromissos são editados no Google, sem deploy.
+- O iframe só carrega no clique em "Ver agenda" (LGPD, receita "Incorporar conteúdo de outro site"). Sem JavaScript, fica o botão "Abrir no Google Agenda" (nova aba).
+- A CSP do site home passou a liberar `frame-src https://calendar.google.com` (só este domínio). O build recusa `agenda.embed` que não seja `https://calendar.google.com/calendar/embed?src=…`.
 
 ## Pendências de conteúdo (confirmar com a ADE SAMPA)
 

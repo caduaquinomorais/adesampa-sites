@@ -20,7 +20,7 @@ botoes:
   - texto: 'Lista de servidores e contatos'
     link: ''  # TODO-LINK
   - texto: 'Agenda do presidente'
-    link: ''  # TODO-LINK
+    link: 'transparencia/acesso-a-informacao/agenda-do-presidente/'
   - texto: 'Regimento de compras'
     link: 'transparencia/acesso-a-informacao/riccap/'
   - texto: 'Normas internas'

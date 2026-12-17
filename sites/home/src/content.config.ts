@@ -80,6 +80,15 @@ const transparencia = defineCollection({
     }).optional(),
     /** true = mostra no fim do texto as perguntas de src/content/perguntas-frequentes/ (sanfona com busca). */
     perguntasFrequentes: z.boolean().default(false),
+    /**
+     * Google Agenda incorporado no fim do texto (opcional). embed: link de incorporação
+     * (Google Agenda > Configurações da agenda > Integrar agenda > "Código de incorporação": o endereço do src).
+     * Só carrega no clique (LGPD); a CSP (public/.htaccess) libera frame-src https://calendar.google.com.
+     */
+    agenda: z.object({
+      titulo: z.string(),
+      embed: z.string().regex(/^https:\/\/calendar\.google\.com\/calendar\/embed\?src=[^\s"'<>]+$/, 'agenda.embed: use o link de incorporação do Google Agenda (https://calendar.google.com/calendar/embed?src=…)'),
+    }).optional(),
   }),
 });
 
