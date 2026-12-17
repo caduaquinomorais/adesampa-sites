@@ -12,6 +12,7 @@ import { caminho } from '@adesampa/ui/caminhos';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import Botao from '../../../components/Botao.astro';
 import { dataIso, formatarDataExtenso } from '../../../lib/conteudo';
+import { carregarPlanilha } from '../../../lib/planilhas';
 import '../../../styles/site.css';
 
 export const getStaticPaths = (async () => {
@@ -23,6 +24,7 @@ interface Props { pagina: CollectionEntry<'transparencia'> }
 const { pagina } = Astro.props;
 const d = pagina.data;
 const { Content } = await render(pagina);
+const planilha = d.planilha ? carregarPlanilha(d.planilha.arquivo) : undefined;
 
 const trilha = [
   { rotulo: 'Início', href: caminho() },
@@ -51,6 +53,30 @@ const dataTexto = formatarDataExtenso(d.data) + (d.hora ? ` — ${d.hora}` : '')
                     <hr class="divisor artigo__divisor">
                 </header>
                 <div class="artigo__texto documento__texto"><Content /></div>
+                {planilha && d.planilha && (
+                    <section class="planilha" aria-labelledby="titulo-planilha">
+                        <h2 id="titulo-planilha" class="planilha__titulo">{d.planilha.titulo}</h2>
+                        {d.planilha.atualizadoEm && <p class="planilha__meta">Atualizado em: {d.planilha.atualizadoEm}</p>}
+                        <div class="planilha__acoes">
+                            <label class="planilha__busca">
+                                <span>Buscar na lista</span>
+                                <input type="search" data-planilha-busca placeholder="Fornecedor, objeto, CNPJ, número…" autocomplete="off" />
+                            </label>
+                            <a class="planilha__download" href={planilha.url} download={d.planilha.arquivo}>Baixar a planilha em CSV</a>
+                        </div>
+                        <p class="planilha__contagem" data-planilha-contagem aria-live="polite">{planilha.linhas.length} registros</p>
+                        <div class="planilha__rolagem" tabindex="0" role="region" aria-labelledby="titulo-planilha">
+                            <table class="planilha__tabela">
+                                <thead>
+                                    <tr>{planilha.colunas.map((c) => <th scope="col">{c}</th>)}</tr>
+                                </thead>
+                                <tbody>
+                                    {planilha.linhas.map((l) => <tr>{l.map((v) => <td>{v}</td>)}</tr>)}
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                )}
                 {d.botoes.length > 0 && (
                     <div class="documento__botoes">
                         {d.botoes.map((b) => <Botao texto={b.texto} link={b.link} />)}
@@ -60,3 +86,23 @@ const dataTexto = formatarDataExtenso(d.data) + (d.hora ? ` — ${d.hora}` : '')
         </div>
     </article>
 </BaseLayout>
+
+<script>
+  // Busca na planilha: esconde as linhas que não têm todas as palavras digitadas (sem acento/maiúscula).
+  const normalizar = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  document.querySelectorAll<HTMLElement>('.planilha').forEach((secao) => {
+    const busca = secao.querySelector<HTMLInputElement>('[data-planilha-busca]');
+    const contagem = secao.querySelector<HTMLElement>('[data-planilha-contagem]');
+    const linhas = [...secao.querySelectorAll<HTMLTableRowElement>('tbody tr')].map((tr) => ({ tr, texto: normalizar(tr.textContent ?? '') }));
+    busca?.addEventListener('input', () => {
+      const termos = normalizar(busca.value).split(/\s+/).filter(Boolean);
+      let visiveis = 0;
+      for (const { tr, texto } of linhas) {
+        const mostra = termos.every((t) => texto.includes(t));
+        tr.hidden = !mostra;
+        if (mostra) visiveis++;
+      }
+      if (contagem) contagem.textContent = termos.length ? `${visiveis} de ${linhas.length} registros` : `${linhas.length} registros`;
+    });
+  });
+</script>

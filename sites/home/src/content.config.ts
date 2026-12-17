@@ -68,6 +68,14 @@ const transparencia = defineCollection({
     rascunho: z.boolean().default(false),
     /** Botões no fim do texto (opcional). Cada um: texto + link. */
     botoes: z.array(botao).default([]),
+    /** Tabela no fim do texto, a partir de um CSV em src/content/planilhas/ (opcional). */
+    planilha: z.object({
+      titulo: z.string(),
+      /** Nome do arquivo em src/content/planilhas/ (ex.: contratos-2026.csv). */
+      arquivo: z.string().regex(/^[\w.-]+\.csv$/, 'planilha.arquivo: só o nome do arquivo .csv'),
+      /** Data da última atualização da planilha, como texto ("11/10/2026"). */
+      atualizadoEm: z.string().optional(),
+    }).optional(),
   }),
 });
 

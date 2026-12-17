@@ -35,7 +35,7 @@ cards:
     botao: { texto: 'Saiba mais', link: '' }
   - titulo: 'Contratos Administrativos'
     texto: 'Informações sobre contratos referentes a compras e contratações de materiais e serviços.'
-    botao: { texto: 'Saiba mais', link: '' }
+    botao: { texto: 'Saiba mais', link: 'transparencia/acesso-a-informacao/contratos-e-convenios/' }
   - titulo: 'Convênios e Parcerias'
     texto: 'Informações sobre Convênios, Termos de Cooperação Técnica, Colaboração, Fomento, Acordos de Cooperação e Contratos de Gestão.'
     botao: { texto: 'Saiba mais', link: 'transparencia/acesso-a-informacao/convenio-parceria/' }
