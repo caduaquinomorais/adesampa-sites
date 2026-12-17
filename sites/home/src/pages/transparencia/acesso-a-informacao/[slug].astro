@@ -25,6 +25,14 @@ const { pagina } = Astro.props;
 const d = pagina.data;
 const { Content } = await render(pagina);
 const planilha = d.planilha ? carregarPlanilha(d.planilha.arquivo) : undefined;
+// Perguntas frequentes (src/content/perguntas-frequentes/): ordem, depois a pergunta (A–Z).
+const perguntas = d.perguntasFrequentes
+  ? await Promise.all(
+      (await getCollection('perguntasFrequentes', (p) => !p.data.rascunho))
+        .sort((a, b) => a.data.ordem - b.data.ordem || a.data.pergunta.localeCompare(b.data.pergunta, 'pt-BR'))
+        .map(async (p) => ({ id: p.id, pergunta: p.data.pergunta, Resposta: (await render(p)).Content })),
+    )
+  : [];
 
 const trilha = [
   { rotulo: 'Início', href: caminho() },
@@ -53,6 +61,30 @@ const dataTexto = formatarDataExtenso(d.data) + (d.hora ? ` — ${d.hora}` : '')
                     <hr class="divisor artigo__divisor">
                 </header>
                 <div class="artigo__texto documento__texto"><Content /></div>
+                {perguntas.length > 0 && (
+                    <section class="faq" aria-label="Perguntas e respostas">
+                        <div class="faq__acoes">
+                            <label class="planilha__busca">
+                                <span>Buscar nas perguntas</span>
+                                <input type="search" data-faq-busca placeholder="Digite uma palavra…" autocomplete="off" />
+                            </label>
+                            <button type="button" class="faq__alternar" data-faq-alternar aria-pressed="false">Abrir todas</button>
+                        </div>
+                        <p class="planilha__contagem" data-faq-contagem aria-live="polite">{perguntas.length} perguntas</p>
+                        <div class="faq__lista">
+                            {perguntas.map(({ id, pergunta, Resposta }) => (
+                                <details class="faq__item" id={id}>
+                                    <summary class="faq__pergunta">
+                                        <span>{pergunta}</span>
+                                        <span class="faq__icone" aria-hidden="true"></span>
+                                    </summary>
+                                    <div class="faq__resposta artigo__texto documento__texto"><Resposta /></div>
+                                </details>
+                            ))}
+                        </div>
+                        <p class="faq__vazio" data-faq-vazio hidden>Nenhuma pergunta encontrada. Tente outra palavra ou fale com a gente pelo SIC.</p>
+                    </section>
+                )}
                 {planilha && d.planilha && (
                     <section class="planilha" aria-labelledby="titulo-planilha">
                         <h2 id="titulo-planilha" class="planilha__titulo">{d.planilha.titulo}</h2>
@@ -104,5 +136,37 @@ const dataTexto = formatarDataExtenso(d.data) + (d.hora ? ` — ${d.hora}` : '')
       }
       if (contagem) contagem.textContent = termos.length ? `${visiveis} de ${linhas.length} registros` : `${linhas.length} registros`;
     });
+  });
+
+  // Perguntas frequentes: busca, "Abrir todas" e abrir a pergunta do link (#nome-do-arquivo).
+  document.querySelectorAll<HTMLElement>('.faq').forEach((faq) => {
+    const itens = [...faq.querySelectorAll<HTMLDetailsElement>('.faq__item')].map((el) => ({ el, texto: normalizar(el.textContent ?? '') }));
+    const busca = faq.querySelector<HTMLInputElement>('[data-faq-busca]');
+    const contagem = faq.querySelector<HTMLElement>('[data-faq-contagem]');
+    const vazio = faq.querySelector<HTMLElement>('[data-faq-vazio]');
+    const alternar = faq.querySelector<HTMLButtonElement>('[data-faq-alternar]');
+    busca?.addEventListener('input', () => {
+      const termos = normalizar(busca.value).split(/\s+/).filter(Boolean);
+      let visiveis = 0;
+      for (const { el, texto } of itens) {
+        const mostra = termos.every((t) => texto.includes(t));
+        el.hidden = !mostra;
+        if (mostra) visiveis++;
+      }
+      if (contagem) contagem.textContent = termos.length ? `${visiveis} de ${itens.length} perguntas` : `${itens.length} perguntas`;
+      if (vazio) vazio.hidden = visiveis > 0;
+    });
+    alternar?.addEventListener('click', () => {
+      const abrir = alternar.getAttribute('aria-pressed') !== 'true';
+      itens.forEach(({ el }) => { el.open = abrir; });
+      alternar.setAttribute('aria-pressed', String(abrir));
+      alternar.textContent = abrir ? 'Fechar todas' : 'Abrir todas';
+    });
+    const abrirDoLink = () => {
+      const alvo = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+      if (alvo instanceof HTMLDetailsElement && faq.contains(alvo)) { alvo.open = true; alvo.scrollIntoView({ block: 'start' }); }
+    };
+    abrirDoLink();
+    window.addEventListener('hashchange', abrirDoLink);
   });
 </script>

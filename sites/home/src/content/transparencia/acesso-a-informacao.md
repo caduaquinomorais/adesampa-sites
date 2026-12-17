@@ -16,10 +16,10 @@ cards:
     botao: { texto: 'Saiba mais', link: 'transparencia/acesso-a-informacao/institucional/' }
   - titulo: 'Ações e Programas'
     texto: 'Dados sobre programas, ações, projetos e atividades.'
-    botao: { texto: 'Saiba mais', link: '' }
+    botao: { texto: 'Saiba mais', link: 'transparencia/acesso-a-informacao/acoes-e-programas/' }
   - titulo: 'Perguntas frequentes'
     texto: 'Respostas às perguntas mais frequentes.'
-    botao: { texto: 'Saiba mais', link: '' }
+    botao: { texto: 'Saiba mais', link: 'transparencia/acesso-a-informacao/perguntas-frequentes/' }
   - titulo: 'Informações classificadas e desclassificadas'
     texto: 'Acesse aqui o formulário de solicitação de direitos do titular de dados pessoais.'
     botao: { texto: 'Saiba mais', link: 'transparencia/acesso-a-informacao/informacoes-classificadas-desclassificadas/' }

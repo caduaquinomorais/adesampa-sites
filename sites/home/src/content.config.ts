@@ -11,6 +11,8 @@
  *   publicacoes.yaml      → revistas ADE SAMPA News e cartilhas
  *   transparencia/*.md    → páginas de texto de Transparência > Acesso à informação (o nome do arquivo vira o endereço)
  *   transparencia/participacao-social.md → página Transparência > Participação social (coleção própria)
+ *   planilhas/*.csv       → tabelas das páginas de Transparência (campo planilha do .md)
+ *   perguntas-frequentes/*.md → uma pergunta por arquivo (página Perguntas frequentes)
  *
  * Como editar: docs/CONTEUDO_HOME.md. O build falha com uma mensagem clara se faltar um campo.
  */
@@ -76,6 +78,24 @@ const transparencia = defineCollection({
       /** Data da última atualização da planilha, como texto ("11/10/2026"). */
       atualizadoEm: z.string().optional(),
     }).optional(),
+    /** true = mostra no fim do texto as perguntas de src/content/perguntas-frequentes/ (sanfona com busca). */
+    perguntasFrequentes: z.boolean().default(false),
+  }),
+});
+
+/**
+ * Perguntas frequentes (Transparência > Acesso à informação > Perguntas frequentes).
+ * Uma pergunta por arquivo em src/content/perguntas-frequentes/: a pergunta no cabeçalho, a resposta no texto.
+ * O nome do arquivo vira a âncora (#o-que-e-a-ade-sampa), para mandar o link direto de uma pergunta.
+ */
+const perguntasFrequentes = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/perguntas-frequentes' }),
+  schema: z.object({
+    pergunta: z.string(),
+    /** Posição na lista (1 = primeira). */
+    ordem: z.number(),
+    /** true = não publica (rascunho). */
+    rascunho: z.boolean().default(false),
   }),
 });
 
@@ -309,4 +329,4 @@ const acessoInformacao = defineCollection({
   schema: paginaDeCards,
 });
 
-export const collections = { eixos, noticias, transparencia, categorias, destaques, publicacoes, inicio, sobre, comunicacao, paginaPublicacoes, produtosDigitais, parceriasGovernamentais, paginaTransparencia, participacaoSocial, acessoInformacao };
+export const collections = { eixos, noticias, transparencia, perguntasFrequentes, categorias, destaques, publicacoes, inicio, sobre, comunicacao, paginaPublicacoes, produtosDigitais, parceriasGovernamentais, paginaTransparencia, participacaoSocial, acessoInformacao };
