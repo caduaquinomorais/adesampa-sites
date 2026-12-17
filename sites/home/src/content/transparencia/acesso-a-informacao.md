@@ -38,10 +38,10 @@ cards:
     botao: { texto: 'Saiba mais', link: '' }
   - titulo: 'Convênios e Parcerias'
     texto: 'Informações sobre Convênios, Termos de Cooperação Técnica, Colaboração, Fomento, Acordos de Cooperação e Contratos de Gestão.'
-    botao: { texto: 'Saiba mais', link: '' }
+    botao: { texto: 'Saiba mais', link: 'transparencia/acesso-a-informacao/convenio-parceria/' }
   - titulo: 'Doações, Comodatos, Brindes e Presentes'
     texto: 'Informações sobre Doações, Comodatos, Brindes e Presentes.'
-    botao: { texto: 'Saiba mais', link: '' }
+    botao: { texto: 'Saiba mais', link: 'transparencia/acesso-a-informacao/doacoes-comodatos-presentes/' }
   - titulo: 'Programa de Integridade e Boas Práticas'
     texto: 'Informações sobre Programa de Integridade e Boas Práticas.'
     botao: { texto: 'Saiba mais', link: 'transparencia/acesso-a-informacao/programa-de-integridade-boas-praticas/' }
