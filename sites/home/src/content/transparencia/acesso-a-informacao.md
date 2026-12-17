@@ -21,18 +21,17 @@ cards:
     texto: 'Respostas às perguntas mais frequentes.'
     botao: { texto: 'Saiba mais', link: '' }
   - titulo: 'Informações classificadas e desclassificadas'
-    # Texto igual ao do site antigo (parece copiado do card de LGPD): revisar quando houver o texto certo.
     texto: 'Acesse aqui o formulário de solicitação de direitos do titular de dados pessoais.'
-    botao: { texto: 'Saiba mais', link: '' }
+    botao: { texto: 'Saiba mais', link: 'transparencia/acesso-a-informacao/informacoes-classificadas-desclassificadas/' }
   - titulo: 'SIC - Serviço de Informação ao Cidadão'
     texto: 'Solicitação de Acesso a informação pelo Sistema de pedido eletrônico (e-SIC), presencialmente (SIC presencial), correspondência física (cartas) e telefone.'
-    botao: { texto: 'Saiba mais', link: '' }
+    botao: { texto: 'Saiba mais', link: 'transparencia/acesso-a-informacao/sic/' }
   - titulo: 'Auditorias'
     texto: 'Informações sobre Auditorias realizadas pela Controladoria Geral do Município de São Paulo e pelo Tribunal de Contas do Município de São Paulo.'
-    botao: { texto: 'Saiba mais', link: '' }
+    botao: { texto: 'Saiba mais', link: 'transparencia/acesso-a-informacao/auditorias/' }
   - titulo: 'Compras Públicas'
     texto: 'Acesso aos documentos de compras/licitações realizados por meio eletrônico ou presencial.'
-    botao: { texto: 'Saiba mais', link: '' }
+    botao: { texto: 'Saiba mais', link: 'transparencia/acesso-a-informacao/compras-publicas/' }
   - titulo: 'Contratos Administrativos'
     texto: 'Informações sobre contratos referentes a compras e contratações de materiais e serviços.'
     botao: { texto: 'Saiba mais', link: 'transparencia/acesso-a-informacao/contratos-e-convenios/' }
